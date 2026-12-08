@@ -317,4 +317,3 @@ class GPSRLUMEModel(torch.nn.Module):
         # `supported_variables` returns a fresh dict each call, but the Variable
         # objects are shared, so mutating the shape reaches the model's registry.
         image_variable.shape = tuple(resolution)
-        self.lume_cheetah_model.update_state()
