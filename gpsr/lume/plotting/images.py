@@ -256,6 +256,13 @@ def _draw_peak_normalized_contour(
     ax.contour(x_centers, y_centers, _norm_to_peak(image.T), **kwargs)
 
 
+def _crop_range(edges: np.ndarray, crop: float) -> tuple[float, float]:
+    """Central ``crop`` fraction of the extent spanned by ``edges``."""
+    lo, hi = float(edges[0]), float(edges[-1])
+    center, half = (lo + hi) / 2, crop * (hi - lo) / 2
+    return center - half, center + half
+
+
 def _plot_screen_grid(
     fill_images,
     x_edges,
@@ -266,6 +273,7 @@ def _plot_screen_grid(
     vmax,
     x_range,
     y_range,
+    crop: float | None = None,
     draw_overlays=None,
     pcolormesh_kwargs=None,
     title: bool = True,
@@ -308,17 +316,34 @@ def _plot_screen_grid(
     for ax in flat_axes[n_samples:]:
         ax.axis("off")
 
+    if crop is not None:
+        if not 0 < crop <= 1:
+            raise ValueError(f"crop must be in (0, 1], got {crop}")
+        if x_range is None:
+            x_range = _crop_range(x_edges, crop)
+        if y_range is None:
+            y_range = _crop_range(y_edges, crop)
     if x_range is not None:
         axes[0, 0].set_xlim(x_range)
     if y_range is not None:
         axes[0, 0].set_ylim(y_range)
 
     _label_edge_axes(axes)
+    suptitle = None
     if title:
-        fig.suptitle(
+        suptitle = fig.suptitle(
             f"{title_prefix} - {observation_key}" if title_prefix else observation_key
         )
     fig.tight_layout()
+    if suptitle is not None:
+        # Equal-aspect axes shrink inside their layout slots, leaving a blank band
+        # under a top-anchored suptitle; drop it to just above the drawn top row.
+        fig.draw_without_rendering()
+        renderer = fig.canvas.get_renderer()
+        top = max(ax.get_tightbbox(renderer).y1 for ax in flat_axes[:n_samples])
+        pad = 0.5 * suptitle.get_fontsize() * fig.dpi / 72
+        suptitle.set_y((top + pad) / fig.bbox.height)
+        suptitle.set_verticalalignment("bottom")
     return fig
 
 
@@ -376,6 +401,7 @@ def plot_images(
     contours: bool = False,
     x_range: tuple[float, float] | None = None,
     y_range: tuple[float, float] | None = None,
+    crop: float | None = None,
     title: bool = True,
     title_prefix: str | None = None,
     figsize: tuple[float, float] | None = None,
@@ -448,6 +474,11 @@ def plot_images(
     y_range : tuple[float, float] | None
         Vertical axis limits in mm. If None (default), the full image extent is
         shown.
+    crop : float | None
+        Zoom factor in ``(0, 1]``: show only the central ``crop`` fraction of the
+        image extent along each axis, e.g. ``0.5`` for the middle half. An
+        explicit ``x_range`` / ``y_range`` takes precedence on its axis. If None
+        (default), no zoom.
     title : bool
         If True (default), draw the ``observation_key`` as the figure suptitle;
         if False, no suptitle is drawn.
@@ -533,6 +564,7 @@ def plot_images(
         vmax=vmax,
         x_range=x_range,
         y_range=y_range,
+        crop=crop,
         draw_overlays=draw_overlays,
         pcolormesh_kwargs=pcolormesh_kwargs,
         title=title,
@@ -554,6 +586,7 @@ def plot_ensemble_images(
     confidence_level: float = 0.9,
     x_range: tuple[float, float] | None = None,
     y_range: tuple[float, float] | None = None,
+    crop: float | None = None,
     title: bool = True,
     title_prefix: str | None = None,
     figsize: tuple[float, float] | None = None,
@@ -618,6 +651,11 @@ def plot_ensemble_images(
     y_range : tuple[float, float] | None
         Vertical axis limits in mm. If None (default), the full image extent
         is shown.
+    crop : float | None
+        Zoom factor in ``(0, 1]``: show only the central ``crop`` fraction of the
+        image extent along each axis, e.g. ``0.5`` for the middle half. An
+        explicit ``x_range`` / ``y_range`` takes precedence on its axis. If None
+        (default), no zoom.
     title : bool
         If True (default), draw the ``observation_key`` as the figure suptitle;
         if False, no suptitle is drawn.
@@ -711,6 +749,7 @@ def plot_ensemble_images(
         vmax=vmax,
         x_range=x_range,
         y_range=y_range,
+        crop=crop,
         draw_overlays=draw_overlays,
         pcolormesh_kwargs=pcolormesh_kwargs,
         title=title,
