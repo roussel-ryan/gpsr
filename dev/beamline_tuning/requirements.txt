@@ -1,0 +1,2 @@
+# Install GPSR from the repository root first: python -m pip install -e .
+xopt>=2.6,<3

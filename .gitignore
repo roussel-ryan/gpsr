@@ -12,7 +12,8 @@
 *.stat
 *.ckpt
 **/lightning_logs/
-dev
+/dev/*
+!/dev/beamline_tuning/
 **/_version.py
 /.vscode
 *.csv

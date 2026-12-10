@@ -1,0 +1,14 @@
+{
+  "best_high_fidelity_knobs": {
+    "quad_1": -2.5495289022163927,
+    "quad_2": 0.4274361939158871,
+    "quad_3": 1.6296109736821696,
+    "quad_4": -0.8681612648584971
+  },
+  "best_reconstructed_log_kl": 0.524610015689692,
+  "initial_truth_log_kl": 1.1159841699126622,
+  "best_truth_log_kl": -0.8927135764548246,
+  "reference_truth_log_kl": -4.546018137337747,
+  "low_evaluations": 20,
+  "high_evaluations": 9
+}

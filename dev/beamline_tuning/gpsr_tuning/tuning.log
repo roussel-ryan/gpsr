@@ -1,0 +1,526 @@
+2026-12-10 16:16:39 INFO Run directory: /mnt/c/Users/Ryan Roussel/Documents/GitHub/gpsr/gpsr_tuning
+2026-12-10 16:16:39 INFO Settings: {'low': {'particles': 512, 'epochs': 60}, 'high': {'particles': 4096, 'epochs': 300}, 'source_particles': 8192, 'target_particles': 32768, 'scan_points': 17, 'pixels': 64, 'seed': 42, 'accelerator': 'gpu'}
+2026-12-10 16:16:39 INFO Starting tuning: 5 initial points, 15 Bayesian steps, high fidelity every 2 steps
+2026-12-10 16:16:39 INFO Initial evaluation 1/5
+2026-12-10 16:16:39 INFO Acquiring scan_0000: 17 scan points, knobs={'quad_1': 4.0, 'quad_2': 4.0, 'quad_3': -4.0, 'quad_4': -4.0}
+2026-12-10 16:16:39 INFO Saved scan_0000 images with shape (17, 64, 64)
+2026-12-10 16:16:39 INFO Reconstructing scan_0000 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:16:40 INFO scan_0000 s=0: epoch 1/60, loss=0.000284067
+2026-12-10 16:16:40 INFO scan_0000 s=0: epoch 6/60, loss=0.000216203
+2026-12-10 16:16:41 INFO scan_0000 s=0: epoch 12/60, loss=0.000173998
+2026-12-10 16:16:41 INFO scan_0000 s=0: epoch 18/60, loss=0.000122567
+2026-12-10 16:16:41 INFO scan_0000 s=0: epoch 24/60, loss=8.50373e-05
+2026-12-10 16:16:41 INFO scan_0000 s=0: epoch 30/60, loss=5.88496e-05
+2026-12-10 16:16:42 INFO scan_0000 s=0: epoch 36/60, loss=4.44184e-05
+2026-12-10 16:16:42 INFO scan_0000 s=0: epoch 42/60, loss=3.98353e-05
+2026-12-10 16:16:42 INFO scan_0000 s=0: epoch 48/60, loss=3.60217e-05
+2026-12-10 16:16:42 INFO scan_0000 s=0: epoch 54/60, loss=3.41097e-05
+2026-12-10 16:16:43 INFO scan_0000 s=0: epoch 60/60, loss=3.28697e-05
+2026-12-10 16:16:43 INFO Reconstructed scan_0000 at s=0 in 3.3 seconds
+2026-12-10 16:16:43 INFO scan_0000 s=0 objective: {'log_kl': 1.1182811241857364, 'log_kl_var': 0.0003070388797693304}
+2026-12-10 16:16:43 INFO Initial evaluation 2/5
+2026-12-10 16:16:43 INFO Acquiring scan_0001: 17 scan points, knobs={'quad_1': -2.7395604855596334, 'quad_2': 4.058226521123505, 'quad_3': 3.7188636732445417, 'quad_4': -1.4386512008066452}
+2026-12-10 16:16:43 INFO Saved scan_0001 images with shape (17, 64, 64)
+2026-12-10 16:16:43 INFO Reconstructing scan_0001 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:16:43 INFO scan_0001 s=0: epoch 1/60, loss=0.000302392
+2026-12-10 16:16:44 INFO scan_0001 s=0: epoch 6/60, loss=0.000189058
+2026-12-10 16:16:44 INFO scan_0001 s=0: epoch 12/60, loss=8.86135e-05
+2026-12-10 16:16:44 INFO scan_0001 s=0: epoch 18/60, loss=6.52845e-05
+2026-12-10 16:16:44 INFO scan_0001 s=0: epoch 24/60, loss=5.41103e-05
+2026-12-10 16:16:45 INFO scan_0001 s=0: epoch 30/60, loss=4.54073e-05
+2026-12-10 16:16:45 INFO scan_0001 s=0: epoch 36/60, loss=3.85855e-05
+2026-12-10 16:16:45 INFO scan_0001 s=0: epoch 42/60, loss=3.51261e-05
+2026-12-10 16:16:45 INFO scan_0001 s=0: epoch 48/60, loss=3.2999e-05
+2026-12-10 16:16:46 INFO scan_0001 s=0: epoch 54/60, loss=3.1477e-05
+2026-12-10 16:16:46 INFO scan_0001 s=0: epoch 60/60, loss=3.01461e-05
+2026-12-10 16:16:46 INFO Reconstructed scan_0001 at s=0 in 2.8 seconds
+2026-12-10 16:16:46 INFO scan_0001 s=0 objective: {'log_kl': 0.5003792055696051, 'log_kl_var': 0.0010986882964064723}
+2026-12-10 16:16:46 INFO Initial evaluation 3/5
+2026-12-10 16:16:46 INFO Acquiring scan_0002: 17 scan points, knobs={'quad_1': 0.6112156024794766, 'quad_2': -4.756223516367559, 'quad_3': 0.49614062104432843, 'quad_4': -3.2276161327082993}
+2026-12-10 16:16:46 INFO Saved scan_0002 images with shape (17, 64, 64)
+2026-12-10 16:16:46 INFO Reconstructing scan_0002 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:16:47 INFO scan_0002 s=0: epoch 1/60, loss=0.000305598
+2026-12-10 16:16:47 INFO scan_0002 s=0: epoch 6/60, loss=0.000256109
+2026-12-10 16:16:47 INFO scan_0002 s=0: epoch 12/60, loss=0.000190892
+2026-12-10 16:16:47 INFO scan_0002 s=0: epoch 18/60, loss=0.000126029
+2026-12-10 16:16:48 INFO scan_0002 s=0: epoch 24/60, loss=6.60933e-05
+2026-12-10 16:16:48 INFO scan_0002 s=0: epoch 30/60, loss=5.12731e-05
+2026-12-10 16:16:48 INFO scan_0002 s=0: epoch 36/60, loss=4.52766e-05
+2026-12-10 16:16:48 INFO scan_0002 s=0: epoch 42/60, loss=4.29155e-05
+2026-12-10 16:16:49 INFO scan_0002 s=0: epoch 48/60, loss=4.00055e-05
+2026-12-10 16:16:49 INFO scan_0002 s=0: epoch 54/60, loss=3.78073e-05
+2026-12-10 16:16:49 INFO scan_0002 s=0: epoch 60/60, loss=3.62566e-05
+2026-12-10 16:16:49 INFO Reconstructed scan_0002 at s=0 in 2.9 seconds
+2026-12-10 16:16:49 INFO scan_0002 s=0 objective: {'log_kl': 0.9133144381322547, 'log_kl_var': 0.0007340037148995508}
+2026-12-10 16:16:49 INFO Initial evaluation 4/5
+2026-12-10 16:16:49 INFO Acquiring scan_0003: 17 scan points, knobs={'quad_1': -3.585979199113824, 'quad_2': -2.6113970199035297, 'quad_3': 1.2920197576741879, 'quad_4': 0.5658580117266885}
+2026-12-10 16:16:50 INFO Saved scan_0003 images with shape (17, 64, 64)
+2026-12-10 16:16:50 INFO Reconstructing scan_0003 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:16:50 INFO scan_0003 s=0: epoch 1/60, loss=0.000331098
+2026-12-10 16:16:50 INFO scan_0003 s=0: epoch 6/60, loss=0.000258625
+2026-12-10 16:16:50 INFO scan_0003 s=0: epoch 12/60, loss=0.000160553
+2026-12-10 16:16:51 INFO scan_0003 s=0: epoch 18/60, loss=7.77168e-05
+2026-12-10 16:16:51 INFO scan_0003 s=0: epoch 24/60, loss=5.86628e-05
+2026-12-10 16:16:51 INFO scan_0003 s=0: epoch 30/60, loss=5.16698e-05
+2026-12-10 16:16:51 INFO scan_0003 s=0: epoch 36/60, loss=4.74663e-05
+2026-12-10 16:16:52 INFO scan_0003 s=0: epoch 42/60, loss=4.43393e-05
+2026-12-10 16:16:52 INFO scan_0003 s=0: epoch 48/60, loss=4.15956e-05
+2026-12-10 16:16:52 INFO scan_0003 s=0: epoch 54/60, loss=3.90393e-05
+2026-12-10 16:16:52 INFO scan_0003 s=0: epoch 60/60, loss=3.68021e-05
+2026-12-10 16:16:52 INFO Reconstructed scan_0003 at s=0 in 2.8 seconds
+2026-12-10 16:16:53 INFO scan_0003 s=0 objective: {'log_kl': 0.48680342107346025, 'log_kl_var': 0.0005535093612474498}
+2026-12-10 16:16:53 INFO Initial evaluation 5/5
+2026-12-10 16:16:53 INFO Acquiring scan_0004: 17 scan points, knobs={'quad_1': -1.9736802905936388, 'quad_2': -2.8606430527695377, 'quad_3': -4.267649888486018, 'quad_4': 2.7276127821522316}
+2026-12-10 16:16:53 INFO Saved scan_0004 images with shape (17, 64, 64)
+2026-12-10 16:16:53 INFO Reconstructing scan_0004 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:16:53 INFO scan_0004 s=0: epoch 1/60, loss=0.000327757
+2026-12-10 16:16:53 INFO scan_0004 s=0: epoch 6/60, loss=0.000268931
+2026-12-10 16:16:54 INFO scan_0004 s=0: epoch 12/60, loss=0.000182474
+2026-12-10 16:16:54 INFO scan_0004 s=0: epoch 18/60, loss=9.98186e-05
+2026-12-10 16:16:54 INFO scan_0004 s=0: epoch 24/60, loss=6.29438e-05
+2026-12-10 16:16:54 INFO scan_0004 s=0: epoch 30/60, loss=5.20258e-05
+2026-12-10 16:16:55 INFO scan_0004 s=0: epoch 36/60, loss=4.64951e-05
+2026-12-10 16:16:55 INFO scan_0004 s=0: epoch 42/60, loss=4.36087e-05
+2026-12-10 16:16:55 INFO scan_0004 s=0: epoch 48/60, loss=4.10632e-05
+2026-12-10 16:16:55 INFO scan_0004 s=0: epoch 54/60, loss=3.89536e-05
+2026-12-10 16:16:56 INFO scan_0004 s=0: epoch 60/60, loss=3.72513e-05
+2026-12-10 16:16:56 INFO Reconstructed scan_0004 at s=0 in 2.7 seconds
+2026-12-10 16:16:56 INFO scan_0004 s=0 objective: {'log_kl': 0.6801346307676079, 'log_kl_var': 0.00043343736181435284}
+2026-12-10 16:16:56 INFO Promoting scan_0003 to s=1 using its saved images
+2026-12-10 16:16:56 INFO Reconstructing scan_0003 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:16:56 INFO scan_0003 s=1: epoch 1/300, loss=0.000330468
+2026-12-10 16:16:58 INFO scan_0003 s=1: epoch 30/300, loss=4.61324e-05
+2026-12-10 16:16:59 INFO scan_0003 s=1: epoch 60/300, loss=2.44652e-05
+2026-12-10 16:17:01 INFO scan_0003 s=1: epoch 90/300, loss=1.73992e-05
+2026-12-10 16:17:03 INFO scan_0003 s=1: epoch 120/300, loss=1.63444e-05
+2026-12-10 16:17:05 INFO scan_0003 s=1: epoch 150/300, loss=1.4833e-05
+2026-12-10 16:17:06 INFO scan_0003 s=1: epoch 180/300, loss=1.41473e-05
+2026-12-10 16:17:08 INFO scan_0003 s=1: epoch 210/300, loss=1.36102e-05
+2026-12-10 16:17:10 INFO scan_0003 s=1: epoch 240/300, loss=1.31383e-05
+2026-12-10 16:17:12 INFO scan_0003 s=1: epoch 270/300, loss=1.2491e-05
+2026-12-10 16:17:14 INFO scan_0003 s=1: epoch 300/300, loss=1.21429e-05
+2026-12-10 16:17:14 INFO Reconstructed scan_0003 at s=1 in 18.4 seconds
+2026-12-10 16:17:14 INFO scan_0003 s=1 objective: {'log_kl': 0.8759325023945583, 'log_kl_var': 0.00011443359241943249}
+2026-12-10 16:17:14 INFO Bayesian step 1/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:17:15 INFO Candidate: {'quad_1': -3.6359952926833583, 'quad_2': 0.7608107709078721, 'quad_3': 2.5144277887915263, 'quad_4': 0.050256872743389004, 's': 1.0}; acquiring at s=0
+2026-12-10 16:17:15 INFO Acquiring scan_0005: 17 scan points, knobs={'quad_1': -3.6359952926833583, 'quad_2': 0.7608107709078721, 'quad_3': 2.5144277887915263, 'quad_4': 0.050256872743389004}
+2026-12-10 16:17:15 INFO Saved scan_0005 images with shape (17, 64, 64)
+2026-12-10 16:17:15 INFO Reconstructing scan_0005 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:17:15 INFO scan_0005 s=0: epoch 1/60, loss=0.00031449
+2026-12-10 16:17:16 INFO scan_0005 s=0: epoch 6/60, loss=0.000217267
+2026-12-10 16:17:16 INFO scan_0005 s=0: epoch 12/60, loss=9.59926e-05
+2026-12-10 16:17:16 INFO scan_0005 s=0: epoch 18/60, loss=6.04361e-05
+2026-12-10 16:17:16 INFO scan_0005 s=0: epoch 24/60, loss=5.01969e-05
+2026-12-10 16:17:17 INFO scan_0005 s=0: epoch 30/60, loss=4.58549e-05
+2026-12-10 16:17:17 INFO scan_0005 s=0: epoch 36/60, loss=4.29959e-05
+2026-12-10 16:17:17 INFO scan_0005 s=0: epoch 42/60, loss=4.04453e-05
+2026-12-10 16:17:17 INFO scan_0005 s=0: epoch 48/60, loss=3.83321e-05
+2026-12-10 16:17:18 INFO scan_0005 s=0: epoch 54/60, loss=3.67278e-05
+2026-12-10 16:17:18 INFO scan_0005 s=0: epoch 60/60, loss=3.53532e-05
+2026-12-10 16:17:18 INFO Reconstructed scan_0005 at s=0 in 2.7 seconds
+2026-12-10 16:17:18 INFO scan_0005 s=0 objective: {'log_kl': 0.17734205943783318, 'log_kl_var': 0.0005217247171381171}
+2026-12-10 16:17:18 INFO Saved history after Bayesian step 1/15
+2026-12-10 16:17:18 INFO Bayesian step 2/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:17:18 INFO Candidate: {'quad_1': -3.720767538111413, 'quad_2': 0.8486663847075354, 'quad_3': 2.552836828437323, 'quad_4': 0.11893483183776336, 's': 1.0}; acquiring at s=0
+2026-12-10 16:17:18 INFO Acquiring scan_0006: 17 scan points, knobs={'quad_1': -3.720767538111413, 'quad_2': 0.8486663847075354, 'quad_3': 2.552836828437323, 'quad_4': 0.11893483183776336}
+2026-12-10 16:17:19 INFO Saved scan_0006 images with shape (17, 64, 64)
+2026-12-10 16:17:19 INFO Reconstructing scan_0006 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:17:19 INFO scan_0006 s=0: epoch 1/60, loss=0.000314693
+2026-12-10 16:17:19 INFO scan_0006 s=0: epoch 6/60, loss=0.000216734
+2026-12-10 16:17:20 INFO scan_0006 s=0: epoch 12/60, loss=9.44679e-05
+2026-12-10 16:17:20 INFO scan_0006 s=0: epoch 18/60, loss=6.06147e-05
+2026-12-10 16:17:20 INFO scan_0006 s=0: epoch 24/60, loss=4.99461e-05
+2026-12-10 16:17:20 INFO scan_0006 s=0: epoch 30/60, loss=4.5699e-05
+2026-12-10 16:17:21 INFO scan_0006 s=0: epoch 36/60, loss=4.28378e-05
+2026-12-10 16:17:21 INFO scan_0006 s=0: epoch 42/60, loss=4.01083e-05
+2026-12-10 16:17:21 INFO scan_0006 s=0: epoch 48/60, loss=3.80442e-05
+2026-12-10 16:17:21 INFO scan_0006 s=0: epoch 54/60, loss=3.64844e-05
+2026-12-10 16:17:22 INFO scan_0006 s=0: epoch 60/60, loss=3.52553e-05
+2026-12-10 16:17:22 INFO Reconstructed scan_0006 at s=0 in 2.9 seconds
+2026-12-10 16:17:22 INFO scan_0006 s=0 objective: {'log_kl': 0.25773108031724407, 'log_kl_var': 0.000690259643067954}
+2026-12-10 16:17:22 INFO Promoting scan_0005 to s=1 using its saved images
+2026-12-10 16:17:22 INFO Reconstructing scan_0005 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:17:22 INFO scan_0005 s=1: epoch 1/300, loss=0.000313616
+2026-12-10 16:17:24 INFO scan_0005 s=1: epoch 30/300, loss=3.97401e-05
+2026-12-10 16:17:26 INFO scan_0005 s=1: epoch 60/300, loss=2.21839e-05
+2026-12-10 16:17:27 INFO scan_0005 s=1: epoch 90/300, loss=1.56091e-05
+2026-12-10 16:17:29 INFO scan_0005 s=1: epoch 120/300, loss=1.39173e-05
+2026-12-10 16:17:31 INFO scan_0005 s=1: epoch 150/300, loss=1.3372e-05
+2026-12-10 16:17:33 INFO scan_0005 s=1: epoch 180/300, loss=1.2529e-05
+2026-12-10 16:17:35 INFO scan_0005 s=1: epoch 210/300, loss=1.21452e-05
+2026-12-10 16:17:36 INFO scan_0005 s=1: epoch 240/300, loss=1.16758e-05
+2026-12-10 16:17:38 INFO scan_0005 s=1: epoch 270/300, loss=1.14387e-05
+2026-12-10 16:17:40 INFO scan_0005 s=1: epoch 300/300, loss=1.12467e-05
+2026-12-10 16:17:40 INFO Reconstructed scan_0005 at s=1 in 18.0 seconds
+2026-12-10 16:17:40 INFO scan_0005 s=1 objective: {'log_kl': 0.7975932184425267, 'log_kl_var': 4.527512313782445e-05}
+2026-12-10 16:17:40 INFO Saved history after Bayesian step 2/15
+2026-12-10 16:17:40 INFO Bayesian step 3/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:17:40 INFO Candidate: {'quad_1': -3.012630972989867, 'quad_2': -0.6042429129475438, 'quad_3': 2.3979119774868347, 'quad_4': -0.6154390169767436, 's': 1.0}; acquiring at s=0
+2026-12-10 16:17:40 INFO Acquiring scan_0007: 17 scan points, knobs={'quad_1': -3.012630972989867, 'quad_2': -0.6042429129475438, 'quad_3': 2.3979119774868347, 'quad_4': -0.6154390169767436}
+2026-12-10 16:17:41 INFO Saved scan_0007 images with shape (17, 64, 64)
+2026-12-10 16:17:41 INFO Reconstructing scan_0007 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:17:41 INFO scan_0007 s=0: epoch 1/60, loss=0.000314959
+2026-12-10 16:17:41 INFO scan_0007 s=0: epoch 6/60, loss=0.000227758
+2026-12-10 16:17:42 INFO scan_0007 s=0: epoch 12/60, loss=0.000118343
+2026-12-10 16:17:42 INFO scan_0007 s=0: epoch 18/60, loss=6.15094e-05
+2026-12-10 16:17:42 INFO scan_0007 s=0: epoch 24/60, loss=5.09773e-05
+2026-12-10 16:17:42 INFO scan_0007 s=0: epoch 30/60, loss=4.67308e-05
+2026-12-10 16:17:43 INFO scan_0007 s=0: epoch 36/60, loss=4.4129e-05
+2026-12-10 16:17:43 INFO scan_0007 s=0: epoch 42/60, loss=4.17264e-05
+2026-12-10 16:17:43 INFO scan_0007 s=0: epoch 48/60, loss=3.95781e-05
+2026-12-10 16:17:43 INFO scan_0007 s=0: epoch 54/60, loss=3.79813e-05
+2026-12-10 16:17:44 INFO scan_0007 s=0: epoch 60/60, loss=3.6645e-05
+2026-12-10 16:17:44 INFO Reconstructed scan_0007 at s=0 in 2.7 seconds
+2026-12-10 16:17:44 INFO scan_0007 s=0 objective: {'log_kl': -0.25920566445787513, 'log_kl_var': 0.000549915114750555}
+2026-12-10 16:17:44 INFO Saved history after Bayesian step 3/15
+2026-12-10 16:17:44 INFO Bayesian step 4/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:17:44 INFO Candidate: {'quad_1': -2.849407251036547, 'quad_2': -0.6774675709491196, 'quad_3': 2.387134822873041, 'quad_4': -0.7927655714888959, 's': 1.0}; acquiring at s=0
+2026-12-10 16:17:44 INFO Acquiring scan_0008: 17 scan points, knobs={'quad_1': -2.849407251036547, 'quad_2': -0.6774675709491196, 'quad_3': 2.387134822873041, 'quad_4': -0.7927655714888959}
+2026-12-10 16:17:45 INFO Saved scan_0008 images with shape (17, 64, 64)
+2026-12-10 16:17:45 INFO Reconstructing scan_0008 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:17:45 INFO scan_0008 s=0: epoch 1/60, loss=0.000314018
+2026-12-10 16:17:45 INFO scan_0008 s=0: epoch 6/60, loss=0.000226857
+2026-12-10 16:17:45 INFO scan_0008 s=0: epoch 12/60, loss=0.000119704
+2026-12-10 16:17:46 INFO scan_0008 s=0: epoch 18/60, loss=6.14466e-05
+2026-12-10 16:17:46 INFO scan_0008 s=0: epoch 24/60, loss=5.09057e-05
+2026-12-10 16:17:46 INFO scan_0008 s=0: epoch 30/60, loss=4.65918e-05
+2026-12-10 16:17:46 INFO scan_0008 s=0: epoch 36/60, loss=4.39234e-05
+2026-12-10 16:17:47 INFO scan_0008 s=0: epoch 42/60, loss=4.16035e-05
+2026-12-10 16:17:47 INFO scan_0008 s=0: epoch 48/60, loss=3.94486e-05
+2026-12-10 16:17:47 INFO scan_0008 s=0: epoch 54/60, loss=3.7854e-05
+2026-12-10 16:17:47 INFO scan_0008 s=0: epoch 60/60, loss=3.65045e-05
+2026-12-10 16:17:47 INFO Reconstructed scan_0008 at s=0 in 2.7 seconds
+2026-12-10 16:17:47 INFO scan_0008 s=0 objective: {'log_kl': -0.3371987164325066, 'log_kl_var': 0.0005339866696838509}
+2026-12-10 16:17:47 INFO Promoting scan_0008 to s=1 using its saved images
+2026-12-10 16:17:47 INFO Reconstructing scan_0008 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:17:48 INFO scan_0008 s=1: epoch 1/300, loss=0.000313009
+2026-12-10 16:17:49 INFO scan_0008 s=1: epoch 30/300, loss=3.98603e-05
+2026-12-10 16:17:51 INFO scan_0008 s=1: epoch 60/300, loss=2.25302e-05
+2026-12-10 16:17:53 INFO scan_0008 s=1: epoch 90/300, loss=1.59437e-05
+2026-12-10 16:17:55 INFO scan_0008 s=1: epoch 120/300, loss=1.40417e-05
+2026-12-10 16:17:57 INFO scan_0008 s=1: epoch 150/300, loss=1.31089e-05
+2026-12-10 16:17:59 INFO scan_0008 s=1: epoch 180/300, loss=1.2427e-05
+2026-12-10 16:18:00 INFO scan_0008 s=1: epoch 210/300, loss=1.24981e-05
+2026-12-10 16:18:02 INFO scan_0008 s=1: epoch 240/300, loss=1.13049e-05
+2026-12-10 16:18:04 INFO scan_0008 s=1: epoch 270/300, loss=1.14357e-05
+2026-12-10 16:18:06 INFO scan_0008 s=1: epoch 300/300, loss=1.11409e-05
+2026-12-10 16:18:06 INFO Reconstructed scan_0008 at s=1 in 18.1 seconds
+2026-12-10 16:18:06 INFO scan_0008 s=1 objective: {'log_kl': 0.619280448178876, 'log_kl_var': 4.7933794043809156e-05}
+2026-12-10 16:18:06 INFO Saved history after Bayesian step 4/15
+2026-12-10 16:18:06 INFO Bayesian step 5/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:18:06 INFO Candidate: {'quad_1': -2.0895665672682022, 'quad_2': -0.49939715048547406, 'quad_3': 2.3232439326467937, 'quad_4': 0.4420759359099128, 's': 1.0}; acquiring at s=0
+2026-12-10 16:18:06 INFO Acquiring scan_0009: 17 scan points, knobs={'quad_1': -2.0895665672682022, 'quad_2': -0.49939715048547406, 'quad_3': 2.3232439326467937, 'quad_4': 0.4420759359099128}
+2026-12-10 16:18:07 INFO Saved scan_0009 images with shape (17, 64, 64)
+2026-12-10 16:18:07 INFO Reconstructing scan_0009 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:18:07 INFO scan_0009 s=0: epoch 1/60, loss=0.000311443
+2026-12-10 16:18:07 INFO scan_0009 s=0: epoch 6/60, loss=0.000212341
+2026-12-10 16:18:07 INFO scan_0009 s=0: epoch 12/60, loss=9.16511e-05
+2026-12-10 16:18:07 INFO scan_0009 s=0: epoch 18/60, loss=5.86485e-05
+2026-12-10 16:18:08 INFO scan_0009 s=0: epoch 24/60, loss=4.91346e-05
+2026-12-10 16:18:08 INFO scan_0009 s=0: epoch 30/60, loss=4.46537e-05
+2026-12-10 16:18:08 INFO scan_0009 s=0: epoch 36/60, loss=4.20147e-05
+2026-12-10 16:18:09 INFO scan_0009 s=0: epoch 42/60, loss=3.94364e-05
+2026-12-10 16:18:09 INFO scan_0009 s=0: epoch 48/60, loss=3.73371e-05
+2026-12-10 16:18:09 INFO scan_0009 s=0: epoch 54/60, loss=3.57554e-05
+2026-12-10 16:18:09 INFO scan_0009 s=0: epoch 60/60, loss=3.4406e-05
+2026-12-10 16:18:09 INFO Reconstructed scan_0009 at s=0 in 2.8 seconds
+2026-12-10 16:18:09 INFO scan_0009 s=0 objective: {'log_kl': 0.06768886093322089, 'log_kl_var': 0.0008856009889409674}
+2026-12-10 16:18:09 INFO Saved history after Bayesian step 5/15
+2026-12-10 16:18:09 INFO Bayesian step 6/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:18:10 INFO Candidate: {'quad_1': -2.677907366535906, 'quad_2': -0.3900206955582711, 'quad_3': 2.5187481125317785, 'quad_4': -2.3603235788794037, 's': 1.0}; acquiring at s=0
+2026-12-10 16:18:10 INFO Acquiring scan_0010: 17 scan points, knobs={'quad_1': -2.677907366535906, 'quad_2': -0.3900206955582711, 'quad_3': 2.5187481125317785, 'quad_4': -2.3603235788794037}
+2026-12-10 16:18:10 INFO Saved scan_0010 images with shape (17, 64, 64)
+2026-12-10 16:18:10 INFO Reconstructing scan_0010 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:18:11 INFO scan_0010 s=0: epoch 1/60, loss=0.00030927
+2026-12-10 16:18:11 INFO scan_0010 s=0: epoch 6/60, loss=0.000226329
+2026-12-10 16:18:11 INFO scan_0010 s=0: epoch 12/60, loss=0.000134896
+2026-12-10 16:18:11 INFO scan_0010 s=0: epoch 18/60, loss=6.72505e-05
+2026-12-10 16:18:12 INFO scan_0010 s=0: epoch 24/60, loss=5.11365e-05
+2026-12-10 16:18:12 INFO scan_0010 s=0: epoch 30/60, loss=4.62393e-05
+2026-12-10 16:18:12 INFO scan_0010 s=0: epoch 36/60, loss=4.35667e-05
+2026-12-10 16:18:13 INFO scan_0010 s=0: epoch 42/60, loss=4.13957e-05
+2026-12-10 16:18:13 INFO scan_0010 s=0: epoch 48/60, loss=3.93928e-05
+2026-12-10 16:18:13 INFO scan_0010 s=0: epoch 54/60, loss=3.75849e-05
+2026-12-10 16:18:13 INFO scan_0010 s=0: epoch 60/60, loss=3.59604e-05
+2026-12-10 16:18:13 INFO Reconstructed scan_0010 at s=0 in 2.9 seconds
+2026-12-10 16:18:13 INFO scan_0010 s=0 objective: {'log_kl': -0.5893765141830742, 'log_kl_var': 0.0025337768866173726}
+2026-12-10 16:18:13 INFO Promoting scan_0010 to s=1 using its saved images
+2026-12-10 16:18:13 INFO Reconstructing scan_0010 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:18:14 INFO scan_0010 s=1: epoch 1/300, loss=0.00030839
+2026-12-10 16:18:15 INFO scan_0010 s=1: epoch 30/300, loss=3.89426e-05
+2026-12-10 16:18:17 INFO scan_0010 s=1: epoch 60/300, loss=2.22535e-05
+2026-12-10 16:18:19 INFO scan_0010 s=1: epoch 90/300, loss=1.50878e-05
+2026-12-10 16:18:21 INFO scan_0010 s=1: epoch 120/300, loss=1.40567e-05
+2026-12-10 16:18:23 INFO scan_0010 s=1: epoch 150/300, loss=1.32203e-05
+2026-12-10 16:18:25 INFO scan_0010 s=1: epoch 180/300, loss=1.25263e-05
+2026-12-10 16:18:26 INFO scan_0010 s=1: epoch 210/300, loss=1.20142e-05
+2026-12-10 16:18:28 INFO scan_0010 s=1: epoch 240/300, loss=1.20079e-05
+2026-12-10 16:18:30 INFO scan_0010 s=1: epoch 270/300, loss=1.13275e-05
+2026-12-10 16:18:32 INFO scan_0010 s=1: epoch 300/300, loss=1.12978e-05
+2026-12-10 16:18:32 INFO Reconstructed scan_0010 at s=1 in 18.3 seconds
+2026-12-10 16:18:32 INFO scan_0010 s=1 objective: {'log_kl': 0.6292468355566652, 'log_kl_var': 4.57109828597548e-05}
+2026-12-10 16:18:32 INFO Saved history after Bayesian step 6/15
+2026-12-10 16:18:32 INFO Bayesian step 7/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:18:32 INFO Candidate: {'quad_1': -4.654287185266646, 'quad_2': -0.663056679847049, 'quad_3': 2.0625387232673957, 'quad_4': -2.2331905998777746, 's': 1.0}; acquiring at s=0
+2026-12-10 16:18:32 INFO Acquiring scan_0011: 17 scan points, knobs={'quad_1': -4.654287185266646, 'quad_2': -0.663056679847049, 'quad_3': 2.0625387232673957, 'quad_4': -2.2331905998777746}
+2026-12-10 16:18:33 INFO Saved scan_0011 images with shape (17, 64, 64)
+2026-12-10 16:18:33 INFO Reconstructing scan_0011 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:18:33 INFO scan_0011 s=0: epoch 1/60, loss=0.000328207
+2026-12-10 16:18:33 INFO scan_0011 s=0: epoch 6/60, loss=0.000258278
+2026-12-10 16:18:33 INFO scan_0011 s=0: epoch 12/60, loss=0.000178099
+2026-12-10 16:18:34 INFO scan_0011 s=0: epoch 18/60, loss=0.000100634
+2026-12-10 16:18:34 INFO scan_0011 s=0: epoch 24/60, loss=6.05081e-05
+2026-12-10 16:18:34 INFO scan_0011 s=0: epoch 30/60, loss=5.23085e-05
+2026-12-10 16:18:34 INFO scan_0011 s=0: epoch 36/60, loss=4.80094e-05
+2026-12-10 16:18:35 INFO scan_0011 s=0: epoch 42/60, loss=4.50478e-05
+2026-12-10 16:18:35 INFO scan_0011 s=0: epoch 48/60, loss=4.2448e-05
+2026-12-10 16:18:35 INFO scan_0011 s=0: epoch 54/60, loss=4.02459e-05
+2026-12-10 16:18:35 INFO scan_0011 s=0: epoch 60/60, loss=3.8252e-05
+2026-12-10 16:18:35 INFO Reconstructed scan_0011 at s=0 in 2.7 seconds
+2026-12-10 16:18:36 INFO scan_0011 s=0 objective: {'log_kl': 0.35542871949262667, 'log_kl_var': 0.0008648782863742571}
+2026-12-10 16:18:36 INFO Saved history after Bayesian step 7/15
+2026-12-10 16:18:36 INFO Bayesian step 8/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:18:36 INFO Candidate: {'quad_1': -2.5841551823905804, 'quad_2': -0.4906674121138009, 'quad_3': 2.5780769862354296, 'quad_4': -5.0, 's': 1.0}; acquiring at s=0
+2026-12-10 16:18:36 INFO Acquiring scan_0012: 17 scan points, knobs={'quad_1': -2.5841551823905804, 'quad_2': -0.4906674121138009, 'quad_3': 2.5780769862354296, 'quad_4': -5.0}
+2026-12-10 16:18:36 INFO Saved scan_0012 images with shape (17, 64, 64)
+2026-12-10 16:18:36 INFO Reconstructing scan_0012 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:18:37 INFO scan_0012 s=0: epoch 1/60, loss=0.000306104
+2026-12-10 16:18:37 INFO scan_0012 s=0: epoch 6/60, loss=0.000243194
+2026-12-10 16:18:37 INFO scan_0012 s=0: epoch 12/60, loss=0.00017561
+2026-12-10 16:18:37 INFO scan_0012 s=0: epoch 18/60, loss=0.000106005
+2026-12-10 16:18:38 INFO scan_0012 s=0: epoch 24/60, loss=5.96116e-05
+2026-12-10 16:18:38 INFO scan_0012 s=0: epoch 30/60, loss=4.77878e-05
+2026-12-10 16:18:38 INFO scan_0012 s=0: epoch 36/60, loss=4.43846e-05
+2026-12-10 16:18:38 INFO scan_0012 s=0: epoch 42/60, loss=4.1853e-05
+2026-12-10 16:18:39 INFO scan_0012 s=0: epoch 48/60, loss=3.96169e-05
+2026-12-10 16:18:39 INFO scan_0012 s=0: epoch 54/60, loss=3.75723e-05
+2026-12-10 16:18:39 INFO scan_0012 s=0: epoch 60/60, loss=3.56324e-05
+2026-12-10 16:18:39 INFO Reconstructed scan_0012 at s=0 in 2.7 seconds
+2026-12-10 16:18:39 INFO scan_0012 s=0 objective: {'log_kl': 0.6016630119598817, 'log_kl_var': 0.0008543127898015941}
+2026-12-10 16:18:39 INFO Promoting scan_0007 to s=1 using its saved images
+2026-12-10 16:18:39 INFO Reconstructing scan_0007 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:18:39 INFO scan_0007 s=1: epoch 1/300, loss=0.000314067
+2026-12-10 16:18:41 INFO scan_0007 s=1: epoch 30/300, loss=4.00801e-05
+2026-12-10 16:18:43 INFO scan_0007 s=1: epoch 60/300, loss=2.23038e-05
+2026-12-10 16:18:45 INFO scan_0007 s=1: epoch 90/300, loss=1.58905e-05
+2026-12-10 16:18:46 INFO scan_0007 s=1: epoch 120/300, loss=1.3986e-05
+2026-12-10 16:18:48 INFO scan_0007 s=1: epoch 150/300, loss=1.30004e-05
+2026-12-10 16:18:50 INFO scan_0007 s=1: epoch 180/300, loss=1.23732e-05
+2026-12-10 16:18:52 INFO scan_0007 s=1: epoch 210/300, loss=1.20639e-05
+2026-12-10 16:18:54 INFO scan_0007 s=1: epoch 240/300, loss=1.1606e-05
+2026-12-10 16:18:56 INFO scan_0007 s=1: epoch 270/300, loss=1.14187e-05
+2026-12-10 16:18:57 INFO scan_0007 s=1: epoch 300/300, loss=1.09984e-05
+2026-12-10 16:18:57 INFO Reconstructed scan_0007 at s=1 in 18.2 seconds
+2026-12-10 16:18:58 INFO scan_0007 s=1 objective: {'log_kl': 0.634930308826092, 'log_kl_var': 5.4465455410351426e-05}
+2026-12-10 16:18:58 INFO Saved history after Bayesian step 8/15
+2026-12-10 16:18:58 INFO Bayesian step 9/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:18:58 INFO Candidate: {'quad_1': -2.6214610697546425, 'quad_2': 0.2009675276260818, 'quad_3': 0.7849153973593997, 'quad_4': -1.1657287772264302, 's': 1.0}; acquiring at s=0
+2026-12-10 16:18:58 INFO Acquiring scan_0013: 17 scan points, knobs={'quad_1': -2.6214610697546425, 'quad_2': 0.2009675276260818, 'quad_3': 0.7849153973593997, 'quad_4': -1.1657287772264302}
+2026-12-10 16:18:58 INFO Saved scan_0013 images with shape (17, 64, 64)
+2026-12-10 16:18:58 INFO Reconstructing scan_0013 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:18:59 INFO scan_0013 s=0: epoch 1/60, loss=0.000311872
+2026-12-10 16:18:59 INFO scan_0013 s=0: epoch 6/60, loss=0.000229558
+2026-12-10 16:18:59 INFO scan_0013 s=0: epoch 12/60, loss=0.000136646
+2026-12-10 16:18:59 INFO scan_0013 s=0: epoch 18/60, loss=6.77013e-05
+2026-12-10 16:19:00 INFO scan_0013 s=0: epoch 24/60, loss=5.1572e-05
+2026-12-10 16:19:00 INFO scan_0013 s=0: epoch 30/60, loss=4.68061e-05
+2026-12-10 16:19:00 INFO scan_0013 s=0: epoch 36/60, loss=4.39419e-05
+2026-12-10 16:19:01 INFO scan_0013 s=0: epoch 42/60, loss=4.16674e-05
+2026-12-10 16:19:01 INFO scan_0013 s=0: epoch 48/60, loss=3.97749e-05
+2026-12-10 16:19:01 INFO scan_0013 s=0: epoch 54/60, loss=3.79159e-05
+2026-12-10 16:19:01 INFO scan_0013 s=0: epoch 60/60, loss=3.62534e-05
+2026-12-10 16:19:01 INFO Reconstructed scan_0013 at s=0 in 2.8 seconds
+2026-12-10 16:19:01 INFO scan_0013 s=0 objective: {'log_kl': -0.4479175520862837, 'log_kl_var': 0.0013527633641044776}
+2026-12-10 16:19:01 INFO Saved history after Bayesian step 9/15
+2026-12-10 16:19:01 INFO Bayesian step 10/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:19:02 INFO Candidate: {'quad_1': -2.615721234407677, 'quad_2': -0.10464169563680685, 'quad_3': -0.10091016704896931, 'quad_4': -1.3744631059206955, 's': 1.0}; acquiring at s=0
+2026-12-10 16:19:02 INFO Acquiring scan_0014: 17 scan points, knobs={'quad_1': -2.615721234407677, 'quad_2': -0.10464169563680685, 'quad_3': -0.10091016704896931, 'quad_4': -1.3744631059206955}
+2026-12-10 16:19:02 INFO Saved scan_0014 images with shape (17, 64, 64)
+2026-12-10 16:19:02 INFO Reconstructing scan_0014 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:19:03 INFO scan_0014 s=0: epoch 1/60, loss=0.000314727
+2026-12-10 16:19:03 INFO scan_0014 s=0: epoch 6/60, loss=0.000243
+2026-12-10 16:19:03 INFO scan_0014 s=0: epoch 12/60, loss=0.000160366
+2026-12-10 16:19:03 INFO scan_0014 s=0: epoch 18/60, loss=8.60526e-05
+2026-12-10 16:19:04 INFO scan_0014 s=0: epoch 24/60, loss=5.48329e-05
+2026-12-10 16:19:04 INFO scan_0014 s=0: epoch 30/60, loss=4.81851e-05
+2026-12-10 16:19:04 INFO scan_0014 s=0: epoch 36/60, loss=4.51163e-05
+2026-12-10 16:19:04 INFO scan_0014 s=0: epoch 42/60, loss=4.30178e-05
+2026-12-10 16:19:05 INFO scan_0014 s=0: epoch 48/60, loss=4.08248e-05
+2026-12-10 16:19:05 INFO scan_0014 s=0: epoch 54/60, loss=3.88117e-05
+2026-12-10 16:19:05 INFO scan_0014 s=0: epoch 60/60, loss=3.70654e-05
+2026-12-10 16:19:05 INFO Reconstructed scan_0014 at s=0 in 2.7 seconds
+2026-12-10 16:19:05 INFO scan_0014 s=0 objective: {'log_kl': 0.04094630439604139, 'log_kl_var': 0.0016720446570532173}
+2026-12-10 16:19:05 INFO Promoting scan_0013 to s=1 using its saved images
+2026-12-10 16:19:05 INFO Reconstructing scan_0013 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:19:05 INFO scan_0013 s=1: epoch 1/300, loss=0.000311028
+2026-12-10 16:19:07 INFO scan_0013 s=1: epoch 30/300, loss=3.97309e-05
+2026-12-10 16:19:09 INFO scan_0013 s=1: epoch 60/300, loss=2.28267e-05
+2026-12-10 16:19:11 INFO scan_0013 s=1: epoch 90/300, loss=1.56097e-05
+2026-12-10 16:19:12 INFO scan_0013 s=1: epoch 120/300, loss=1.40761e-05
+2026-12-10 16:19:14 INFO scan_0013 s=1: epoch 150/300, loss=1.40534e-05
+2026-12-10 16:19:16 INFO scan_0013 s=1: epoch 180/300, loss=1.2633e-05
+2026-12-10 16:19:18 INFO scan_0013 s=1: epoch 210/300, loss=1.21429e-05
+2026-12-10 16:19:19 INFO scan_0013 s=1: epoch 240/300, loss=1.18204e-05
+2026-12-10 16:19:21 INFO scan_0013 s=1: epoch 270/300, loss=1.14692e-05
+2026-12-10 16:19:23 INFO scan_0013 s=1: epoch 300/300, loss=1.12497e-05
+2026-12-10 16:19:23 INFO Reconstructed scan_0013 at s=1 in 17.7 seconds
+2026-12-10 16:19:23 INFO scan_0013 s=1 objective: {'log_kl': 0.6132404818459354, 'log_kl_var': 3.897885789293745e-05}
+2026-12-10 16:19:23 INFO Saved history after Bayesian step 10/15
+2026-12-10 16:19:23 INFO Bayesian step 11/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:19:24 INFO Candidate: {'quad_1': -2.5519683583445487, 'quad_2': 0.4298574464109005, 'quad_3': 1.6188248524776832, 'quad_4': -0.813054061208015, 's': 1.0}; acquiring at s=0
+2026-12-10 16:19:24 INFO Acquiring scan_0015: 17 scan points, knobs={'quad_1': -2.5519683583445487, 'quad_2': 0.4298574464109005, 'quad_3': 1.6188248524776832, 'quad_4': -0.813054061208015}
+2026-12-10 16:19:24 INFO Saved scan_0015 images with shape (17, 64, 64)
+2026-12-10 16:19:24 INFO Reconstructing scan_0015 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:19:24 INFO scan_0015 s=0: epoch 1/60, loss=0.000309742
+2026-12-10 16:19:24 INFO scan_0015 s=0: epoch 6/60, loss=0.000218227
+2026-12-10 16:19:25 INFO scan_0015 s=0: epoch 12/60, loss=0.00011032
+2026-12-10 16:19:25 INFO scan_0015 s=0: epoch 18/60, loss=5.9033e-05
+2026-12-10 16:19:25 INFO scan_0015 s=0: epoch 24/60, loss=4.93462e-05
+2026-12-10 16:19:25 INFO scan_0015 s=0: epoch 30/60, loss=4.47942e-05
+2026-12-10 16:19:26 INFO scan_0015 s=0: epoch 36/60, loss=4.22567e-05
+2026-12-10 16:19:26 INFO scan_0015 s=0: epoch 42/60, loss=3.97402e-05
+2026-12-10 16:19:26 INFO scan_0015 s=0: epoch 48/60, loss=3.77685e-05
+2026-12-10 16:19:26 INFO scan_0015 s=0: epoch 54/60, loss=3.6247e-05
+2026-12-10 16:19:27 INFO scan_0015 s=0: epoch 60/60, loss=3.48744e-05
+2026-12-10 16:19:27 INFO Reconstructed scan_0015 at s=0 in 2.7 seconds
+2026-12-10 16:19:27 INFO scan_0015 s=0 objective: {'log_kl': -0.5446973207298642, 'log_kl_var': 0.0010022481593277178}
+2026-12-10 16:19:27 INFO Saved history after Bayesian step 11/15
+2026-12-10 16:19:27 INFO Bayesian step 12/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:19:28 INFO Candidate: {'quad_1': -2.5495289022163927, 'quad_2': 0.4274361939158871, 'quad_3': 1.6296109736821696, 'quad_4': -0.8681612648584971, 's': 1.0}; acquiring at s=0
+2026-12-10 16:19:28 INFO Acquiring scan_0016: 17 scan points, knobs={'quad_1': -2.5495289022163927, 'quad_2': 0.4274361939158871, 'quad_3': 1.6296109736821696, 'quad_4': -0.8681612648584971}
+2026-12-10 16:19:28 INFO Saved scan_0016 images with shape (17, 64, 64)
+2026-12-10 16:19:28 INFO Reconstructing scan_0016 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:19:28 INFO scan_0016 s=0: epoch 1/60, loss=0.000309615
+2026-12-10 16:19:28 INFO scan_0016 s=0: epoch 6/60, loss=0.000218256
+2026-12-10 16:19:29 INFO scan_0016 s=0: epoch 12/60, loss=0.000110579
+2026-12-10 16:19:29 INFO scan_0016 s=0: epoch 18/60, loss=5.91505e-05
+2026-12-10 16:19:29 INFO scan_0016 s=0: epoch 24/60, loss=4.92817e-05
+2026-12-10 16:19:30 INFO scan_0016 s=0: epoch 30/60, loss=4.4783e-05
+2026-12-10 16:19:30 INFO scan_0016 s=0: epoch 36/60, loss=4.23137e-05
+2026-12-10 16:19:30 INFO scan_0016 s=0: epoch 42/60, loss=3.97936e-05
+2026-12-10 16:19:30 INFO scan_0016 s=0: epoch 48/60, loss=3.78063e-05
+2026-12-10 16:19:31 INFO scan_0016 s=0: epoch 54/60, loss=3.62855e-05
+2026-12-10 16:19:31 INFO scan_0016 s=0: epoch 60/60, loss=3.49832e-05
+2026-12-10 16:19:31 INFO Reconstructed scan_0016 at s=0 in 2.7 seconds
+2026-12-10 16:19:31 INFO scan_0016 s=0 objective: {'log_kl': -0.5799053932537523, 'log_kl_var': 0.0009239901774280313}
+2026-12-10 16:19:31 INFO Promoting scan_0016 to s=1 using its saved images
+2026-12-10 16:19:31 INFO Reconstructing scan_0016 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:19:31 INFO scan_0016 s=1: epoch 1/300, loss=0.000308707
+2026-12-10 16:19:33 INFO scan_0016 s=1: epoch 30/300, loss=3.83953e-05
+2026-12-10 16:19:34 INFO scan_0016 s=1: epoch 60/300, loss=2.17729e-05
+2026-12-10 16:19:36 INFO scan_0016 s=1: epoch 90/300, loss=1.52806e-05
+2026-12-10 16:19:38 INFO scan_0016 s=1: epoch 120/300, loss=1.36702e-05
+2026-12-10 16:19:40 INFO scan_0016 s=1: epoch 150/300, loss=1.30197e-05
+2026-12-10 16:19:41 INFO scan_0016 s=1: epoch 180/300, loss=1.23725e-05
+2026-12-10 16:19:43 INFO scan_0016 s=1: epoch 210/300, loss=1.21347e-05
+2026-12-10 16:19:45 INFO scan_0016 s=1: epoch 240/300, loss=1.15895e-05
+2026-12-10 16:19:47 INFO scan_0016 s=1: epoch 270/300, loss=1.19389e-05
+2026-12-10 16:19:48 INFO scan_0016 s=1: epoch 300/300, loss=1.09759e-05
+2026-12-10 16:19:48 INFO Reconstructed scan_0016 at s=1 in 17.6 seconds
+2026-12-10 16:19:49 INFO scan_0016 s=1 objective: {'log_kl': 0.524610015689692, 'log_kl_var': 3.8096335296186136e-05}
+2026-12-10 16:19:49 INFO Saved history after Bayesian step 12/15
+2026-12-10 16:19:49 INFO Bayesian step 13/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:19:50 INFO Candidate: {'quad_1': -3.119060991966845, 'quad_2': 0.1617530612421747, 'quad_3': 1.6733546793131564, 'quad_4': -1.405468573196185, 's': 1.0}; acquiring at s=0
+2026-12-10 16:19:50 INFO Acquiring scan_0017: 17 scan points, knobs={'quad_1': -3.119060991966845, 'quad_2': 0.1617530612421747, 'quad_3': 1.6733546793131564, 'quad_4': -1.405468573196185}
+2026-12-10 16:19:50 INFO Saved scan_0017 images with shape (17, 64, 64)
+2026-12-10 16:19:50 INFO Reconstructing scan_0017 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:19:51 INFO scan_0017 s=0: epoch 1/60, loss=0.00031334
+2026-12-10 16:19:51 INFO scan_0017 s=0: epoch 6/60, loss=0.000229446
+2026-12-10 16:19:51 INFO scan_0017 s=0: epoch 12/60, loss=0.000132586
+2026-12-10 16:19:51 INFO scan_0017 s=0: epoch 18/60, loss=6.57689e-05
+2026-12-10 16:19:52 INFO scan_0017 s=0: epoch 24/60, loss=5.14722e-05
+2026-12-10 16:19:52 INFO scan_0017 s=0: epoch 30/60, loss=4.69897e-05
+2026-12-10 16:19:52 INFO scan_0017 s=0: epoch 36/60, loss=4.41686e-05
+2026-12-10 16:19:52 INFO scan_0017 s=0: epoch 42/60, loss=4.19455e-05
+2026-12-10 16:19:53 INFO scan_0017 s=0: epoch 48/60, loss=4.00606e-05
+2026-12-10 16:19:53 INFO scan_0017 s=0: epoch 54/60, loss=3.84356e-05
+2026-12-10 16:19:53 INFO scan_0017 s=0: epoch 60/60, loss=3.69301e-05
+2026-12-10 16:19:53 INFO Reconstructed scan_0017 at s=0 in 2.8 seconds
+2026-12-10 16:19:53 INFO scan_0017 s=0 objective: {'log_kl': -0.4981236831877758, 'log_kl_var': 0.0012087806851982415}
+2026-12-10 16:19:53 INFO Saved history after Bayesian step 13/15
+2026-12-10 16:19:53 INFO Bayesian step 14/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:19:54 INFO Candidate: {'quad_1': -2.9322691644904797, 'quad_2': 0.06921836378296418, 'quad_3': 1.7068630561510325, 'quad_4': -1.3589255457444396, 's': 1.0}; acquiring at s=0
+2026-12-10 16:19:54 INFO Acquiring scan_0018: 17 scan points, knobs={'quad_1': -2.9322691644904797, 'quad_2': 0.06921836378296418, 'quad_3': 1.7068630561510325, 'quad_4': -1.3589255457444396}
+2026-12-10 16:19:55 INFO Saved scan_0018 images with shape (17, 64, 64)
+2026-12-10 16:19:55 INFO Reconstructing scan_0018 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:19:55 INFO scan_0018 s=0: epoch 1/60, loss=0.00031245
+2026-12-10 16:19:55 INFO scan_0018 s=0: epoch 6/60, loss=0.000227711
+2026-12-10 16:19:55 INFO scan_0018 s=0: epoch 12/60, loss=0.000129898
+2026-12-10 16:19:56 INFO scan_0018 s=0: epoch 18/60, loss=6.46435e-05
+2026-12-10 16:19:56 INFO scan_0018 s=0: epoch 24/60, loss=5.12395e-05
+2026-12-10 16:19:56 INFO scan_0018 s=0: epoch 30/60, loss=4.67368e-05
+2026-12-10 16:19:57 INFO scan_0018 s=0: epoch 36/60, loss=4.41667e-05
+2026-12-10 16:19:57 INFO scan_0018 s=0: epoch 42/60, loss=4.18819e-05
+2026-12-10 16:19:57 INFO scan_0018 s=0: epoch 48/60, loss=3.97592e-05
+2026-12-10 16:19:57 INFO scan_0018 s=0: epoch 54/60, loss=3.80722e-05
+2026-12-10 16:19:58 INFO scan_0018 s=0: epoch 60/60, loss=3.67012e-05
+2026-12-10 16:19:58 INFO Reconstructed scan_0018 at s=0 in 2.8 seconds
+2026-12-10 16:19:58 INFO scan_0018 s=0 objective: {'log_kl': -0.6111111171035226, 'log_kl_var': 0.0007153726088891371}
+2026-12-10 16:19:58 INFO Promoting scan_0018 to s=1 using its saved images
+2026-12-10 16:19:58 INFO Reconstructing scan_0018 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:19:58 INFO scan_0018 s=1: epoch 1/300, loss=0.000311594
+2026-12-10 16:20:00 INFO scan_0018 s=1: epoch 30/300, loss=3.95968e-05
+2026-12-10 16:20:01 INFO scan_0018 s=1: epoch 60/300, loss=2.24756e-05
+2026-12-10 16:20:03 INFO scan_0018 s=1: epoch 90/300, loss=1.56297e-05
+2026-12-10 16:20:05 INFO scan_0018 s=1: epoch 120/300, loss=1.4408e-05
+2026-12-10 16:20:07 INFO scan_0018 s=1: epoch 150/300, loss=1.37947e-05
+2026-12-10 16:20:08 INFO scan_0018 s=1: epoch 180/300, loss=1.24097e-05
+2026-12-10 16:20:10 INFO scan_0018 s=1: epoch 210/300, loss=1.21037e-05
+2026-12-10 16:20:12 INFO scan_0018 s=1: epoch 240/300, loss=1.20886e-05
+2026-12-10 16:20:14 INFO scan_0018 s=1: epoch 270/300, loss=1.13802e-05
+2026-12-10 16:20:15 INFO scan_0018 s=1: epoch 300/300, loss=1.16426e-05
+2026-12-10 16:20:15 INFO Reconstructed scan_0018 at s=1 in 17.9 seconds
+2026-12-10 16:20:16 INFO scan_0018 s=1 objective: {'log_kl': 0.583020943257306, 'log_kl_var': 4.65684307723092e-05}
+2026-12-10 16:20:16 INFO Saved history after Bayesian step 14/15
+2026-12-10 16:20:16 INFO Bayesian step 15/15: fitting GP and generating a candidate at s=1
+2026-12-10 16:20:17 INFO Candidate: {'quad_1': -2.6386941768794347, 'quad_2': 0.09666580961764726, 'quad_3': 1.1978647157885534, 'quad_4': 0.29644808808455225, 's': 1.0}; acquiring at s=0
+2026-12-10 16:20:17 INFO Acquiring scan_0019: 17 scan points, knobs={'quad_1': -2.6386941768794347, 'quad_2': 0.09666580961764726, 'quad_3': 1.1978647157885534, 'quad_4': 0.29644808808455225}
+2026-12-10 16:20:17 INFO Saved scan_0019 images with shape (17, 64, 64)
+2026-12-10 16:20:17 INFO Reconstructing scan_0019 at s=0: 512 particles, 60 epochs, accelerator=gpu
+2026-12-10 16:20:17 INFO scan_0019 s=0: epoch 1/60, loss=0.000313803
+2026-12-10 16:20:17 INFO scan_0019 s=0: epoch 6/60, loss=0.000223021
+2026-12-10 16:20:17 INFO scan_0019 s=0: epoch 12/60, loss=0.000109296
+2026-12-10 16:20:18 INFO scan_0019 s=0: epoch 18/60, loss=6.01146e-05
+2026-12-10 16:20:18 INFO scan_0019 s=0: epoch 24/60, loss=5.03061e-05
+2026-12-10 16:20:18 INFO scan_0019 s=0: epoch 30/60, loss=4.59606e-05
+2026-12-10 16:20:18 INFO scan_0019 s=0: epoch 36/60, loss=4.35566e-05
+2026-12-10 16:20:19 INFO scan_0019 s=0: epoch 42/60, loss=4.08894e-05
+2026-12-10 16:20:19 INFO scan_0019 s=0: epoch 48/60, loss=3.87536e-05
+2026-12-10 16:20:19 INFO scan_0019 s=0: epoch 54/60, loss=3.71332e-05
+2026-12-10 16:20:19 INFO scan_0019 s=0: epoch 60/60, loss=3.57002e-05
+2026-12-10 16:20:19 INFO Reconstructed scan_0019 at s=0 in 2.7 seconds
+2026-12-10 16:20:20 INFO scan_0019 s=0 objective: {'log_kl': -0.12889115559389164, 'log_kl_var': 0.0006953306424895188}
+2026-12-10 16:20:20 INFO Promoting scan_0015 to s=1 using its saved images
+2026-12-10 16:20:20 INFO Reconstructing scan_0015 at s=1: 4096 particles, 300 epochs, accelerator=gpu
+2026-12-10 16:20:20 INFO scan_0015 s=1: epoch 1/300, loss=0.000308824
+2026-12-10 16:20:21 INFO scan_0015 s=1: epoch 30/300, loss=3.84417e-05
+2026-12-10 16:20:23 INFO scan_0015 s=1: epoch 60/300, loss=2.1822e-05
+2026-12-10 16:20:25 INFO scan_0015 s=1: epoch 90/300, loss=1.52849e-05
+2026-12-10 16:20:27 INFO scan_0015 s=1: epoch 120/300, loss=1.40302e-05
+2026-12-10 16:20:29 INFO scan_0015 s=1: epoch 150/300, loss=1.33155e-05
+2026-12-10 16:20:31 INFO scan_0015 s=1: epoch 180/300, loss=1.234e-05
+2026-12-10 16:20:32 INFO scan_0015 s=1: epoch 210/300, loss=1.23995e-05
+2026-12-10 16:20:34 INFO scan_0015 s=1: epoch 240/300, loss=1.16105e-05
+2026-12-10 16:20:36 INFO scan_0015 s=1: epoch 270/300, loss=1.14249e-05
+2026-12-10 16:20:38 INFO scan_0015 s=1: epoch 300/300, loss=1.08187e-05
+2026-12-10 16:20:38 INFO Reconstructed scan_0015 at s=1 in 18.4 seconds
+2026-12-10 16:20:38 INFO scan_0015 s=1 objective: {'log_kl': 0.5398557058705801, 'log_kl_var': 3.2724114156002793e-05}
+2026-12-10 16:20:38 INFO Saved history after Bayesian step 15/15
+2026-12-10 16:20:38 INFO Tuning complete: 29 evaluations
+2026-12-10 16:20:38 INFO Evaluating simulation truth and saving summary and comparison plot
+2026-12-10 16:20:40 INFO Results saved in /mnt/c/Users/Ryan Roussel/Documents/GitHub/gpsr/gpsr_tuning
+2026-12-10 16:20:40 INFO Summary:
+{
+  "best_high_fidelity_knobs": {
+    "quad_1": -2.5495289022163927,
+    "quad_2": 0.4274361939158871,
+    "quad_3": 1.6296109736821696,
+    "quad_4": -0.8681612648584971
+  },
+  "best_reconstructed_log_kl": 0.524610015689692,
+  "initial_truth_log_kl": 1.1159841699126622,
+  "best_truth_log_kl": -0.8927135764548246,
+  "reference_truth_log_kl": -4.546018137337747,
+  "low_evaluations": 20,
+  "high_evaluations": 9
+}
