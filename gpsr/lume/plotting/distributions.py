@@ -398,7 +398,11 @@ def _corner_plot(
             len(dimensions),
             len(dimensions),
             figsize=(2 * len(dimensions), 2 * len(dimensions)),
+            layout="constrained",
         )
+        # Constrained layout fits the outer margins to the labels; zero extra gap
+        # between panels (it still leaves room for overhanging tick labels).
+        fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.0, hspace=0.0)
     else:
         fig = axs[0, 0].figure
         assert axs.shape == (len(dimensions), len(dimensions)), (
