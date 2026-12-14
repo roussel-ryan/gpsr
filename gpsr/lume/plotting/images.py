@@ -446,9 +446,9 @@ def _fan_over_sources(
         else:
             overlay = overlay_images[source_name]
         figures[source_name] = plot_fn(
-            source["beamline_settings"],
             source_images,
             source["observations_metadata"],
+            beamline_settings=source["beamline_settings"],
             overlay_images=overlay,
             # Source name as the default prefix; a caller's own title_prefix wins.
             **{"title_prefix": source_name, **plot_kwargs},
@@ -460,9 +460,9 @@ def _fan_over_sources(
 # Screen-image public API
 # ---------------------------------------------------------------------------
 def plot_images(
-    beamline_settings: dict[str, Tensor] | TensorDict | None,
     images: dict[str, Tensor] | TensorDict,
     observations_metadata: dict[str, dict],
+    beamline_settings: dict[str, Tensor] | TensorDict | None = None,
     overlay_images: dict[str, Tensor] | TensorDict | None = None,
     observation_key: str | None = None,
     labels: str | list[str] | None = None,
@@ -487,9 +487,9 @@ def plot_images(
     measured-vs-predicted comparison reads::
 
         plot_images(
-            dataset.data["beamline_settings"],
             dataset.data["observations"],
             dataset.observations_metadata,
+            beamline_settings=dataset.data["beamline_settings"],
             overlay_images=preds,
         )
 
@@ -515,16 +515,16 @@ def plot_images(
 
     Parameters
     ----------
-    beamline_settings : dict[str, Tensor] | TensorDict | None
-        Scan parameters keyed by PV name; each tensor's leading dim is n_samples.
-        Used only for per-image/column titles (see ``labels``). Pass ``None`` to
-        draw no titles.
     images : dict[str, Tensor] | TensorDict
         Images keyed by PV name (the reference set: the single grid, or the
         filled images in the overlay comparison). Leading dim is n_samples.
     observations_metadata : dict[str, dict]
         Per-observation metadata; the selected key must have ``type == "screen"``
         and a ``pixel_size``.
+    beamline_settings : dict[str, Tensor] | TensorDict | None
+        Scan parameters keyed by PV name; each tensor's leading dim is n_samples.
+        Used only for per-image/column titles (see ``labels``). If None (default),
+        no titles are drawn.
     overlay_images : dict[str, Tensor] | TensorDict | None
         Optional second image set (e.g. predictions, or measured images to
         overlay on predictions) under the *same* ``observation_key`` and with
@@ -664,9 +664,9 @@ def plot_images(
 
 
 def plot_ensemble_images(
-    beamline_settings: dict | None,
     ensemble_images: dict,
     observations_metadata: dict,
+    beamline_settings: dict | None = None,
     overlay_images: dict | None = None,
     observation_key: str | None = None,
     labels: str | list[str] | None = None,
@@ -692,7 +692,7 @@ def plot_ensemble_images(
     Takes an already-predicted ensemble rather than a model and beam:
 
         preds = predict_ensemble_images(model, settings, metadata, beam=ensemble_beam)
-        plot_ensemble_images(settings, preds, metadata,
+        plot_ensemble_images(preds, metadata, beamline_settings=settings,
                              overlay_images=dataset.data["observations"])
 
     Each per-PV stack ``(n_draws, n_samples, W, H)`` is reduced over the draw dim
@@ -708,9 +708,6 @@ def plot_ensemble_images(
 
     Parameters
     ----------
-    beamline_settings : dict[str, Tensor] | None
-        Scan parameters keyed by PV name; used only for per-column titles (see
-        ``labels``). Pass ``None`` to draw no titles.
     ensemble_images : dict[str, Tensor]
         Ensemble predicted images keyed by observation PV, each of shape
         ``(n_draws, n_samples, W, H)`` -- the output of
@@ -718,6 +715,9 @@ def plot_ensemble_images(
     observations_metadata : dict[str, dict]
         Per-observation metadata; the selected key must have ``type == "screen"``
         and a ``pixel_size``.
+    beamline_settings : dict[str, Tensor] | None
+        Scan parameters keyed by PV name; used only for per-column titles (see
+        ``labels``). If None (default), no titles are drawn.
     overlay_images : dict[str, Tensor] | None
         Optional single-sample-per-step images (e.g. measured) under the same
         ``observation_key`` and per-sample (scan-step) count. Used as the fill

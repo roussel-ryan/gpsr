@@ -110,7 +110,7 @@ def predict_images(
     those are moved to the lattice for you.
 
         preds = predict_images(model, settings, metadata)
-        plot_images(settings, preds, metadata)
+        plot_images(preds, metadata, beamline_settings=settings)
 
     Parameters
     ----------
@@ -171,7 +171,7 @@ def predict_ensemble_images(
     draw and scan-step dims form an outer product in a single ``track`` call.
 
         preds = predict_ensemble_images(model, settings, metadata, beam=beam)
-        plot_ensemble_images(settings, preds, metadata)
+        plot_ensemble_images(preds, metadata, beamline_settings=settings)
 
     Parameters
     ----------
