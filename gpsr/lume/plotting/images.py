@@ -407,8 +407,7 @@ def _plot_screen_grid(
         # Equal-aspect axes shrink inside their layout slots, leaving a blank band
         # under a top-anchored suptitle; drop it to just above the drawn top row.
         fig.draw_without_rendering()
-        renderer = fig.canvas.get_renderer()
-        top = max(ax.get_tightbbox(renderer).y1 for ax in flat_axes[:n_samples])
+        top = max(ax.get_tightbbox().y1 for ax in flat_axes[:n_samples])
         pad = 0.5 * suptitle.get_fontsize() * fig.dpi / 72
         suptitle.set_y((top + pad) / fig.bbox.height)
         suptitle.set_verticalalignment("bottom")
