@@ -12,13 +12,12 @@ from __future__ import annotations
 import itertools
 from typing import Literal
 
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
-import matplotlib.pyplot as plt
+from cheetah.utils import format_axis_with_prefixed_unit
 from matplotlib import ticker as mticker
 from scipy.ndimage import gaussian_filter
-
-from cheetah.utils import format_axis_with_prefixed_unit
 
 from gpsr.lume.ensemble import (
     UncertaintyType,

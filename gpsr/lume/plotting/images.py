@@ -16,12 +16,11 @@ from __future__ import annotations
 import copy
 from typing import TYPE_CHECKING
 
+import matplotlib as mpl
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
-import matplotlib.pyplot as plt
-import matplotlib as mpl
 from scipy.ndimage import gaussian_filter
-
 from torch import Tensor
 
 if TYPE_CHECKING:

@@ -15,7 +15,6 @@ The multi-source pair takes a ``sources`` spec from
 from __future__ import annotations
 
 import torch
-
 from cheetah.particles import ParticleBeam
 
 from gpsr.losses import normalize_images
