@@ -6,7 +6,7 @@ dependencies:
   - pip
   - pip:
     - numpy
-    - matplotlib>=3.3.0
+    - matplotlib>=3.6.0
     - scipy
     - ipykernel
     - tqdm

@@ -3,9 +3,12 @@
 ``plot_images`` draws one grid of screen images, optionally overlaid with
 peak-normalized contours -- of the same images (``contours=True``) or of a second
 set passed as ``overlay_images``, for a measured-vs-predicted comparison.
-``plot_ensemble_images`` draws the mean of an ensemble, optionally with
-lower/mean/upper confidence-band contours. The two ``plot_multi_source_*``
-wrappers fan those over a sources spec, one figure per source.
+``plot_ensemble_images`` draws an ensemble's lower/mean/upper confidence-band
+contours over a fill of the ``overlay_images`` (e.g. measured) set, or of the
+ensemble mean when there is no overlay. Both can also draw x / y projection
+curves along the panel edges (``projections=True``). The two
+``plot_multi_source_*`` wrappers fan those over a sources spec, one figure per
+source.
 """
 
 from __future__ import annotations
@@ -13,12 +16,11 @@ from __future__ import annotations
 import copy
 from typing import TYPE_CHECKING
 
+import matplotlib as mpl
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
-import matplotlib.pyplot as plt
-import matplotlib as mpl
 from scipy.ndimage import gaussian_filter
-
 from torch import Tensor
 
 if TYPE_CHECKING:
@@ -30,6 +32,8 @@ DEFAULT_IMAGE_CMAP = "Greys"
 DEFAULT_CONTOUR_CMAP = "plasma"
 DEFAULT_CONTOUR_LEVELS = (0.1, 0.5, 0.9)
 DEFAULT_CONTOUR_SMOOTHING = 1.0
+DEFAULT_PROJECTION_COLOR = "C1"
+DEFAULT_PROJECTION_HEIGHT = 0.25
 
 
 # ---------------------------------------------------------------------------
@@ -235,7 +239,8 @@ def _draw_peak_normalized_contour(
 ) -> None:
     """Smooth, peak-normalize and contour ``image`` at fractional ``levels``.
 
-    ``linestyle`` encodes the role: dashed = reference / band, solid = overlay.
+    ``linestyle`` encodes the role: solid = the filled set (data), dashed = what
+    is compared against it (prediction / band).
     ``contour_kwargs["smoothing"]`` is popped rather than forwarded, since it
     transforms the data and ``Axes.contour`` raises on an unknown kwarg.
     """
@@ -255,6 +260,77 @@ def _draw_peak_normalized_contour(
     ax.contour(x_centers, y_centers, _norm_to_peak(image.T), **kwargs)
 
 
+def _project(images: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return the (x, y) projections of ``[..., x, y]`` images.
+
+    The x projection sums over y (length W), the y projection sums over x
+    (length H). Leading dims (samples, draws) are kept.
+    """
+    return images.sum(axis=-1), images.sum(axis=-2)
+
+
+def _draw_projections(
+    ax,
+    x_proj: np.ndarray,
+    y_proj: np.ndarray,
+    x_centers: np.ndarray,
+    y_centers: np.ndarray,
+    linestyle: str,
+    projection_kwargs: dict | None = None,
+    x_band: tuple[np.ndarray, np.ndarray] | None = None,
+    y_band: tuple[np.ndarray, np.ndarray] | None = None,
+) -> None:
+    """Draw the x projection along the bottom edge and the y projection along the left.
+
+    Each curve is scaled to its own peak and drawn ``height`` (a fraction of the
+    panel) tall. Heights are in axes units, so the curves stay on the visible
+    panel edge whatever the zoom. ``x_band`` / ``y_band`` are optional
+    ``(lower, upper)`` curves, shaded and scaled by the same peak.
+
+    ``linestyle`` encodes the role: solid = the filled set (data), dashed = what
+    is compared against it (prediction / band).
+    ``projection_kwargs["height"]`` and ``["band_alpha"]`` are popped rather than
+    forwarded to ``Axes.plot``.
+    """
+    kwargs = {
+        "color": DEFAULT_PROJECTION_COLOR,
+        "linewidth": 1.5,
+        "linestyle": linestyle,
+        "height": DEFAULT_PROJECTION_HEIGHT,
+        "band_alpha": 0.3,
+    } | (projection_kwargs or {})
+    height = kwargs.pop("height")
+    band_alpha = kwargs.pop("band_alpha")
+
+    # x in data / y in axes units for the x projection, and the reverse for y.
+    for proj, band, centers, transform, fill, vertical in (
+        (x_proj, x_band, x_centers, ax.get_xaxis_transform(), ax.fill_between, False),
+        (y_proj, y_band, y_centers, ax.get_yaxis_transform(), ax.fill_betweenx, True),
+    ):
+        peak = proj.max()
+        scale = height / peak if peak > 0 else 0.0
+        if band is not None:
+            lower, upper = band
+            fill(
+                centers,
+                lower * scale,
+                upper * scale,
+                transform=transform,
+                color=kwargs["color"],
+                alpha=band_alpha,
+                linewidth=0,
+            )
+        xy = (proj * scale, centers) if vertical else (centers, proj * scale)
+        ax.plot(*xy, transform=transform, **kwargs)
+
+
+def _crop_range(edges: np.ndarray, crop: float) -> tuple[float, float]:
+    """Central ``crop`` fraction of the extent spanned by ``edges``."""
+    lo, hi = float(edges[0]), float(edges[-1])
+    center, half = (lo + hi) / 2, crop * (hi - lo) / 2
+    return center - half, center + half
+
+
 def _plot_screen_grid(
     fill_images,
     x_edges,
@@ -265,6 +341,7 @@ def _plot_screen_grid(
     vmax,
     x_range,
     y_range,
+    crop: float | None = None,
     draw_overlays=None,
     pcolormesh_kwargs=None,
     title: bool = True,
@@ -307,17 +384,33 @@ def _plot_screen_grid(
     for ax in flat_axes[n_samples:]:
         ax.axis("off")
 
+    if crop is not None:
+        if not 0 < crop <= 1:
+            raise ValueError(f"crop must be in (0, 1], got {crop}")
+        if x_range is None:
+            x_range = _crop_range(x_edges, crop)
+        if y_range is None:
+            y_range = _crop_range(y_edges, crop)
     if x_range is not None:
         axes[0, 0].set_xlim(x_range)
     if y_range is not None:
         axes[0, 0].set_ylim(y_range)
 
     _label_edge_axes(axes)
+    suptitle = None
     if title:
-        fig.suptitle(
+        suptitle = fig.suptitle(
             f"{title_prefix} - {observation_key}" if title_prefix else observation_key
         )
     fig.tight_layout()
+    if suptitle is not None:
+        # Equal-aspect axes shrink inside their layout slots, leaving a blank band
+        # under a top-anchored suptitle; drop it to just above the drawn top row.
+        fig.draw_without_rendering()
+        top = max(ax.get_tightbbox().y1 for ax in flat_axes[:n_samples])
+        pad = 0.5 * suptitle.get_fontsize() * fig.dpi / 72
+        suptitle.set_y((top + pad) / fig.bbox.height)
+        suptitle.set_verticalalignment("bottom")
     return fig
 
 
@@ -351,9 +444,9 @@ def _fan_over_sources(
         else:
             overlay = overlay_images[source_name]
         figures[source_name] = plot_fn(
-            source["beamline_settings"],
             source_images,
             source["observations_metadata"],
+            beamline_settings=source["beamline_settings"],
             overlay_images=overlay,
             # Source name as the default prefix; a caller's own title_prefix wins.
             **{"title_prefix": source_name, **plot_kwargs},
@@ -365,22 +458,26 @@ def _fan_over_sources(
 # Screen-image public API
 # ---------------------------------------------------------------------------
 def plot_images(
-    beamline_settings: dict[str, Tensor] | TensorDict | None,
     images: dict[str, Tensor] | TensorDict,
     observations_metadata: dict[str, dict],
+    beamline_settings: dict[str, Tensor] | TensorDict | None = None,
     overlay_images: dict[str, Tensor] | TensorDict | None = None,
     observation_key: str | None = None,
     labels: str | list[str] | None = None,
     n_cols: int | None = None,
     contours: bool = False,
+    projections: bool = False,
     x_range: tuple[float, float] | None = None,
     y_range: tuple[float, float] | None = None,
+    crop: float | None = None,
     title: bool = True,
     title_prefix: str | None = None,
     figsize: tuple[float, float] | None = None,
     pcolormesh_kwargs: dict | None = None,
     contour_kwargs: dict | None = None,
     overlay_contour_kwargs: dict | None = None,
+    projection_kwargs: dict | None = None,
+    overlay_projection_kwargs: dict | None = None,
 ):
     """Plot the images of a 'screen' observation, optionally with contour overlays.
 
@@ -388,39 +485,44 @@ def plot_images(
     measured-vs-predicted comparison reads::
 
         plot_images(
-            dataset.data["beamline_settings"],
             dataset.data["observations"],
             dataset.observations_metadata,
+            beamline_settings=dataset.data["beamline_settings"],
             overlay_images=preds,
         )
 
     Three drawing modes, all over a ``pcolormesh`` fill of the ``images`` set:
 
     - Default: fill only.
-    - ``contours=True``: each image also drawn as peak-normalized dashed contours.
+    - ``contours=True``: each image also drawn as peak-normalized solid contours.
     - ``overlay_images`` given: one row per scan step, with the overlay as contour
       lines on the same axes. Each image is normalized to its own peak, so the fill
       autoscales per image unless ``pcolormesh_kwargs["vmax"]`` says otherwise.
 
-    Linestyle encodes the source dict: dashed = the first-arg ``images`` set
-    (reference / reconstruction), solid = the ``overlay_images`` ground-truth
-    set. Same convention used by ``plot_ensemble_images``.
+    ``projections=True`` adds x / y projection curves along the panel edges in any
+    mode.
+
+    Linestyle encodes the source dict, for contours and projections alike:
+    solid = the filled ``images`` set (usually the data), dashed = the
+    ``overlay_images`` set compared against it (usually predictions). Same
+    convention as ``plot_ensemble_images``: solid for the filled set, dashed for
+    the prediction.
 
     Axes are in physical units (mm) using the observation's ``pixel_size``
     metadata and centered on (0, 0). Non-screen observations are skipped.
 
     Parameters
     ----------
-    beamline_settings : dict[str, Tensor] | TensorDict | None
-        Scan parameters keyed by PV name; each tensor's leading dim is n_samples.
-        Used only for per-image/column titles (see ``labels``). Pass ``None`` to
-        draw no titles.
     images : dict[str, Tensor] | TensorDict
         Images keyed by PV name (the reference set: the single grid, or the
         filled images in the overlay comparison). Leading dim is n_samples.
     observations_metadata : dict[str, dict]
         Per-observation metadata; the selected key must have ``type == "screen"``
         and a ``pixel_size``.
+    beamline_settings : dict[str, Tensor] | TensorDict | None
+        Scan parameters keyed by PV name; each tensor's leading dim is n_samples.
+        Used only for per-image/column titles (see ``labels``). If None (default),
+        no titles are drawn.
     overlay_images : dict[str, Tensor] | TensorDict | None
         Optional second image set (e.g. predictions, or measured images to
         overlay on predictions) under the *same* ``observation_key`` and with
@@ -439,14 +541,23 @@ def plot_images(
         are placed in a single row. Ignored in comparison mode (columns are fixed
         to one per scan step).
     contours : bool
-        Overlay the ``images`` set as peak-normalized dashed contours on top of the
+        Overlay the ``images`` set as peak-normalized solid contours on top of the
         fill. Defaults to False.
+    projections : bool
+        Draw each image's x projection along the bottom of its panel and its y
+        projection along the left, each scaled to its own peak: solid for
+        ``images``, dashed for ``overlay_images``. Defaults to False.
     x_range : tuple[float, float] | None
         Horizontal axis limits in mm, e.g. ``(-5, 5)``. If None (default), the
         full image extent is shown.
     y_range : tuple[float, float] | None
         Vertical axis limits in mm. If None (default), the full image extent is
         shown.
+    crop : float | None
+        Zoom factor in ``(0, 1]``: show only the central ``crop`` fraction of the
+        image extent along each axis, e.g. ``0.5`` for the middle half. An
+        explicit ``x_range`` / ``y_range`` takes precedence on its axis. If None
+        (default), no zoom.
     title : bool
         If True (default), draw the ``observation_key`` as the figure suptitle;
         if False, no suptitle is drawn.
@@ -466,12 +577,18 @@ def plot_images(
         that white masked colour too.
     contour_kwargs : dict | None
         Extra kwargs for ``Axes.contour`` on the ``images`` set, merged over the
-        defaults (``cmap="plasma"``, ``levels=(0.1, 0.5, 0.9)``, dashed). The extra
+        defaults (``cmap="plasma"``, ``levels=(0.1, 0.5, 0.9)``, solid). The extra
         key ``smoothing`` (default 1.0, ``None`` to disable) Gaussian-smooths the
         contour source first, to tame noisy contours.
     overlay_contour_kwargs : dict | None
-        The same, for the ``overlay_images`` contours (solid), so the two sets can
+        The same, for the ``overlay_images`` contours (dashed), so the two sets can
         be smoothed independently.
+    projection_kwargs : dict | None
+        Extra kwargs for ``Axes.plot`` on the ``images`` projections, merged over
+        the defaults (``color="C1"``, ``linewidth=1.5``, solid). The extra key
+        ``height`` (default 0.25) sets the curve height as a fraction of the panel.
+    overlay_projection_kwargs : dict | None
+        The same, for the ``overlay_images`` projections (dashed).
 
     Returns
     -------
@@ -495,32 +612,35 @@ def plot_images(
     # Contours are each self-normalized, so per-image normalize the fill too.
     vmax = None if overlay is not None else np.max(images)
 
+    # (role images, linestyle, contour kwargs, projection kwargs) per drawn set:
+    # solid = the filled images (data), dashed = the overlay (predictions).
+    roles = [(images, "solid", contour_kwargs, projection_kwargs)]
+    if overlay is not None:
+        roles.append(
+            (overlay, "dashed", overlay_contour_kwargs, overlay_projection_kwargs)
+        )
+    draw_contours = contours or overlay is not None
+
     def draw_overlays(ax, col):
-        reference_kws = contour_kwargs or {}
-        overlay_kws = overlay_contour_kwargs or {}
-        if overlay is None:
-            if contours:
+        for source, linestyle, role_contour_kws, role_projection_kws in roles:
+            if draw_contours:
                 _draw_peak_normalized_contour(
                     ax,
-                    images[col],
+                    source[col],
                     x_centers,
                     y_centers,
-                    linestyle="dashed",
-                    contour_kwargs=reference_kws,
+                    linestyle=linestyle,
+                    contour_kwargs=role_contour_kws,
                 )
-            return
-        for source, linestyle, role_kws in (
-            (images[col], "dashed", reference_kws),
-            (overlay[col], "solid", overlay_kws),
-        ):
-            _draw_peak_normalized_contour(
-                ax,
-                source,
-                x_centers,
-                y_centers,
-                linestyle=linestyle,
-                contour_kwargs=role_kws,
-            )
+            if projections:
+                _draw_projections(
+                    ax,
+                    *_project(source[col]),
+                    x_centers,
+                    y_centers,
+                    linestyle=linestyle,
+                    projection_kwargs=role_projection_kws,
+                )
 
     return _plot_screen_grid(
         images,
@@ -532,6 +652,7 @@ def plot_images(
         vmax=vmax,
         x_range=x_range,
         y_range=y_range,
+        crop=crop,
         draw_overlays=draw_overlays,
         pcolormesh_kwargs=pcolormesh_kwargs,
         title=title,
@@ -541,47 +662,50 @@ def plot_images(
 
 
 def plot_ensemble_images(
-    beamline_settings: dict | None,
     ensemble_images: dict,
     observations_metadata: dict,
+    beamline_settings: dict | None = None,
     overlay_images: dict | None = None,
     observation_key: str | None = None,
     labels: str | list[str] | None = None,
     n_cols: int | None = None,
     band: bool = True,
+    projections: bool = False,
     uncertainty_type: UncertaintyType = "percentile",
     confidence_level: float = 0.9,
     x_range: tuple[float, float] | None = None,
     y_range: tuple[float, float] | None = None,
+    crop: float | None = None,
     title: bool = True,
     title_prefix: str | None = None,
     figsize: tuple[float, float] | None = None,
     pcolormesh_kwargs: dict | None = None,
     contour_kwargs: dict | None = None,
     overlay_contour_kwargs: dict | None = None,
+    projection_kwargs: dict | None = None,
+    overlay_projection_kwargs: dict | None = None,
 ) -> plt.Figure | None:
-    """Plot ensemble predicted screen images: mean fill + confidence-band contours.
+    """Plot ensemble predicted screen images: confidence-band contours over a fill.
 
     Takes an already-predicted ensemble rather than a model and beam:
 
         preds = predict_ensemble_images(model, settings, metadata, beam=ensemble_beam)
-        plot_ensemble_images(settings, preds, metadata,
+        plot_ensemble_images(preds, metadata, beamline_settings=settings,
                              overlay_images=dataset.data["observations"])
 
     Each per-PV stack ``(n_draws, n_samples, W, H)`` is reduced over the draw dim
-    with ``compute_mean_and_bounds``, then one column per scan step is drawn: the
-    mean image filled, and -- when ``band=True`` (default) -- the lower, mean and
-    upper histograms each overlaid as a dashed contour, self-normalized to its own
-    peak. ``band=False`` draws only the mean fill. ``overlay_images`` is drawn as
-    solid contours either way.
+    with ``compute_mean_and_bounds``, then one column per scan step is drawn. The
+    fill is the ``overlay_images`` image when given (so the model is read against
+    the data), else the ensemble mean. When ``band=True`` (default) the lower, mean
+    and upper histograms are each overlaid as a dashed contour, self-normalized to
+    its own peak. ``overlay_images`` is also drawn as solid contours either way.
+    ``projections=True`` adds x / y projection curves along the panel edges, with
+    the same dashed (ensemble) / solid (overlay) convention.
 
     Axes are in physical mm (from ``pixel_size``).
 
     Parameters
     ----------
-    beamline_settings : dict[str, Tensor] | None
-        Scan parameters keyed by PV name; used only for per-column titles (see
-        ``labels``). Pass ``None`` to draw no titles.
     ensemble_images : dict[str, Tensor]
         Ensemble predicted images keyed by observation PV, each of shape
         ``(n_draws, n_samples, W, H)`` -- the output of
@@ -589,10 +713,13 @@ def plot_ensemble_images(
     observations_metadata : dict[str, dict]
         Per-observation metadata; the selected key must have ``type == "screen"``
         and a ``pixel_size``.
+    beamline_settings : dict[str, Tensor] | None
+        Scan parameters keyed by PV name; used only for per-column titles (see
+        ``labels``). If None (default), no titles are drawn.
     overlay_images : dict[str, Tensor] | None
         Optional single-sample-per-step images (e.g. measured) under the same
-        ``observation_key`` and per-sample (scan-step) count, overlaid as solid
-        contours.
+        ``observation_key`` and per-sample (scan-step) count. Used as the fill
+        (instead of the ensemble mean) and also drawn as solid contours.
     observation_key : str | None
         Which observation (PV) to plot. If None and there is exactly one entry in
         ``ensemble_images``, that key is used.
@@ -605,8 +732,16 @@ def plot_ensemble_images(
         samples in a single row.
     band : bool
         If True (default), overlay the ensemble band (lower / mean / upper) as
-        dashed peak-normalized contours on the mean fill; if False, draw only the
-        fill. ``overlay_images`` is drawn as solid contours either way.
+        dashed peak-normalized contours on the fill; if False, draw only the
+        fill. ``overlay_images`` is drawn as solid contours either way. With
+        ``projections=True`` it also toggles the shaded band around the mean
+        projections.
+    projections : bool
+        Draw x projections along the bottom of each panel and y projections along
+        the left: the ensemble-mean projection dashed (with the band of the
+        per-draw projections shaded when ``band=True``), and the
+        ``overlay_images`` projection solid. Each curve is scaled to its own peak
+        (the band shares the mean's). Defaults to False.
     uncertainty_type : "percentile" | "std_error"
         Passed to ``compute_mean_and_bounds``.
     confidence_level : float
@@ -617,6 +752,11 @@ def plot_ensemble_images(
     y_range : tuple[float, float] | None
         Vertical axis limits in mm. If None (default), the full image extent
         is shown.
+    crop : float | None
+        Zoom factor in ``(0, 1]``: show only the central ``crop`` fraction of the
+        image extent along each axis, e.g. ``0.5`` for the middle half. An
+        explicit ``x_range`` / ``y_range`` takes precedence on its axis. If None
+        (default), no zoom.
     title : bool
         If True (default), draw the ``observation_key`` as the figure suptitle;
         if False, no suptitle is drawn.
@@ -627,10 +767,10 @@ def plot_ensemble_images(
         Figure size ``(width, height)`` in inches. If None (default), auto-sized
         as ``(2.5 * n_cols, 4 * n_rows)``.
     pcolormesh_kwargs : dict | None
-        Extra kwargs for ``Axes.pcolormesh``, merged over the mean-image fill
-        defaults (``cmap="Greys"``, ``vmin=0``, ``vmax`` the max over all mean
-        images), so user keys win. Pass ``vmax=None`` to scale each mean image to
-        its own peak instead of a common scale; the band and overlay contours are
+        Extra kwargs for ``Axes.pcolormesh``, merged over the fill defaults
+        (``cmap="Greys"``, ``vmin=0``, ``vmax`` the max over all fill images), so
+        user keys win. Pass ``vmax=None`` to scale each fill image to its own
+        peak instead of a common scale; the band and overlay contours are
         self-normalized either way. The extra key ``white_background`` (default
         False) masks zero pixels white instead of using the colormap's low end; a
         ``cmap`` in the same dict gets that white masked colour too.
@@ -642,6 +782,13 @@ def plot_ensemble_images(
     overlay_contour_kwargs : dict | None
         The same, for the ``overlay_images`` contours (solid), so the band and the
         overlay can be smoothed independently.
+    projection_kwargs : dict | None
+        Extra kwargs for ``Axes.plot`` on the ensemble-mean projections, merged
+        over the defaults (``color="C1"``, ``linewidth=1.5``, dashed). Extra keys:
+        ``height`` (default 0.25) sets the curve height as a fraction of the panel,
+        and ``band_alpha`` (default 0.3) the opacity of the shaded band.
+    overlay_projection_kwargs : dict | None
+        The same, for the ``overlay_images`` projections (solid).
 
     Returns
     -------
@@ -673,9 +820,51 @@ def plot_ensemble_images(
     overlay = _load_overlay_images(
         overlay_images, observation_key, mean.shape[0], "ensemble_images"
     )
-    vmax = np.max(mean)
+    fill = overlay if overlay is not None else mean
+    vmax = np.max(fill)
+
+    def projection_stats(draw_projections):
+        """(mean, lower, upper) over draws, each ``(n_samples, n_bins)``."""
+        stats = compute_mean_and_bounds(
+            draw_projections,
+            uncertainty_type=uncertainty_type,
+            confidence_level=confidence_level,
+        )
+        return [stat.detach().cpu().numpy() for stat in stats]
+
+    if projections:
+        # Project each draw first, then take the band over draws: the band of the
+        # projections, not the projection of the per-pixel bounds.
+        draws = torch.as_tensor(ensemble_images[observation_key])
+        x_stats, y_stats = map(projection_stats, _project(draws))
+        if overlay is not None:
+            overlay_x, overlay_y = _project(overlay)
 
     def draw_overlays(ax, col):
+        if projections:
+            x_mean, x_lower, x_upper = (stat[col] for stat in x_stats)
+            y_mean, y_lower, y_upper = (stat[col] for stat in y_stats)
+            _draw_projections(
+                ax,
+                x_mean,
+                y_mean,
+                x_centers,
+                y_centers,
+                linestyle="dashed",
+                projection_kwargs=projection_kwargs,
+                x_band=(x_lower, x_upper) if band else None,
+                y_band=(y_lower, y_upper) if band else None,
+            )
+            if overlay is not None:
+                _draw_projections(
+                    ax,
+                    overlay_x[col],
+                    overlay_y[col],
+                    x_centers,
+                    y_centers,
+                    linestyle="solid",
+                    projection_kwargs=overlay_projection_kwargs,
+                )
         band_kws = contour_kwargs or {}
         overlay_kws = overlay_contour_kwargs or {}
         if band:
@@ -701,7 +890,7 @@ def plot_ensemble_images(
             )
 
     return _plot_screen_grid(
-        mean,
+        fill,
         x_edges,
         y_edges,
         observation_key=observation_key,
@@ -710,6 +899,7 @@ def plot_ensemble_images(
         vmax=vmax,
         x_range=x_range,
         y_range=y_range,
+        crop=crop,
         draw_overlays=draw_overlays,
         pcolormesh_kwargs=pcolormesh_kwargs,
         title=title,
@@ -745,7 +935,7 @@ def plot_multi_source_images(
         Per-source spec supplying each source's ``beamline_settings`` and
         ``observations_metadata``. Must cover every source in ``images``.
     overlay_images : dict[str, dict[str, Tensor]] | None
-        Optional overlay images per source, drawn as solid contours. If given,
+        Optional overlay images per source, drawn as dashed contours. If given,
         must cover every source in ``images``.
     **kwargs
         Forwarded to ``plot_images`` for every source. ``title_prefix`` defaults
@@ -775,8 +965,8 @@ def plot_multi_source_ensemble_images(
 ) -> dict[str, plt.Figure | None]:
     """Plot ensemble predicted screen images for every source, one figure per source.
 
-    Draws each source with ``plot_ensemble_images`` (mean fill + confidence-band
-    contours):
+    Draws each source with ``plot_ensemble_images`` (confidence-band contours over
+    the overlay fill, or the ensemble-mean fill without an overlay):
 
         spec = dm.to_sources_spec()
         preds = predict_multi_source_ensemble_images(model, spec, beam)
@@ -797,8 +987,8 @@ def plot_multi_source_ensemble_images(
         Per-source spec supplying each source's ``beamline_settings`` and
         ``observations_metadata``. Must cover every source in ``ensemble_images``.
     overlay_images : dict[str, dict[str, Tensor]] | None
-        Optional overlay images per source, drawn as solid contours. If given,
-        must cover every source in ``ensemble_images``.
+        Optional overlay images per source, used as the fill and drawn as solid
+        contours. If given, must cover every source in ``ensemble_images``.
     **kwargs
         Forwarded to ``plot_ensemble_images`` for every source. ``title_prefix``
         defaults to each source's own name.

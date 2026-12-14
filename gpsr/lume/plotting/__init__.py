@@ -5,37 +5,37 @@ Two independent halves, both re-exported here:
 ``gpsr.lume.plotting.distributions`` for phase-space corner plots.
 """
 
-from gpsr.lume.plotting.images import (
-    plot_images,
-    plot_ensemble_images,
-    plot_multi_source_images,
-    plot_multi_source_ensemble_images,
-)
 from gpsr.lume.plotting.distributions import (
-    Dimension,
     PRETTY_DIMENSION_LABELS,
-    SPATIAL_DIMENSIONS,
     SCALED_DIMENSIONS,
+    SPATIAL_DIMENSIONS,
+    Dimension,
     plot_1d_distribution,
     plot_2d_distribution,
     plot_beam_distribution,
     plot_ensemble_distribution,
 )
+from gpsr.lume.plotting.images import (
+    plot_ensemble_images,
+    plot_images,
+    plot_multi_source_ensemble_images,
+    plot_multi_source_images,
+)
 
 __all__ = [
-    # screen images
-    "plot_images",
-    "plot_ensemble_images",
-    "plot_multi_source_images",
-    "plot_multi_source_ensemble_images",
+    "PRETTY_DIMENSION_LABELS",
+    "SCALED_DIMENSIONS",
+    "SPATIAL_DIMENSIONS",
+    # phase-space dimension metadata
+    "Dimension",
     # phase-space distributions
     "plot_1d_distribution",
     "plot_2d_distribution",
     "plot_beam_distribution",
     "plot_ensemble_distribution",
-    # phase-space dimension metadata
-    "Dimension",
-    "PRETTY_DIMENSION_LABELS",
-    "SPATIAL_DIMENSIONS",
-    "SCALED_DIMENSIONS",
+    "plot_ensemble_images",
+    # screen images
+    "plot_images",
+    "plot_multi_source_ensemble_images",
+    "plot_multi_source_images",
 ]
