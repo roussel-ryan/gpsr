@@ -188,6 +188,24 @@ class TestBeams:
         with torch.no_grad():
             assert torch.allclose(transformer(X), rebuilt(X))
 
+    def test_nn_transform_per_coordinate_output_scale_round_trips(self):
+        scale = [5e-4, 5e-5, 3e-4, 5e-5, 2e-4, 1e-2]
+        transformer = NNTransform(2, 10, output_scale=scale)
+
+        config = transformer.get_config()
+        assert config["output_scale"] == pytest.approx(scale)
+        json.dumps(config)
+
+        rebuilt = NNTransform.from_config(config)
+        rebuilt.load_state_dict(transformer.state_dict())
+        X = torch.rand(5, 6)
+        with torch.no_grad():
+            assert torch.allclose(transformer(X), rebuilt(X))
+
+    def test_nn_transform_rejects_wrong_length_output_scale(self):
+        with pytest.raises(ValueError, match="output_scale"):
+            NNTransform(2, 10, output_scale=[1e-2, 1e-3], phase_space_dim=6)
+
     def test_nn_transform_accepts_an_activation_import_path(self):
         transformer = NNTransform(2, 20, activation="torch.nn.SiLU")
 

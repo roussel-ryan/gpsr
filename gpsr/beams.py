@@ -1,5 +1,6 @@
 import math
 from abc import abstractmethod, ABC
+from collections.abc import Sequence
 from typing import Any
 
 import torch
@@ -145,10 +146,14 @@ class NNTransform(Transform):
         width: int,
         dropout: float = 0.0,
         activation: Module | str = torch.nn.Tanh(),
-        output_scale: float = 1e-2,
+        output_scale: float | Sequence[float] = 1e-2,
         phase_space_dim: int = 6,
     ):
         """Nonparametric transformation - NN.
+
+        ``output_scale`` multiplies the network output: one number for every
+        coordinate, or one per coordinate (length ``phase_space_dim``) when they
+        differ by orders of magnitude. Fixed, not trained.
 
         ``activation`` may be a module or the dotted import path of one (which is
         instantiated with no arguments), so a config can name it. The same
@@ -169,7 +174,13 @@ class NNTransform(Transform):
         layer_sequence.append(torch.nn.Linear(width, phase_space_dim))
 
         self.stack = torch.nn.Sequential(*layer_sequence)
-        self.register_buffer("output_scale", torch.tensor(output_scale))
+        output_scale = torch.as_tensor(output_scale, dtype=torch.float32)
+        if output_scale.ndim > 1 or output_scale.numel() not in (1, phase_space_dim):
+            raise ValueError(
+                f"output_scale must be a scalar or have length phase_space_dim="
+                f"{phase_space_dim}, got shape {tuple(output_scale.shape)}"
+            )
+        self.register_buffer("output_scale", output_scale)
 
     def get_config(self) -> dict:
         """Reconstruction kwargs, read back off the built layer stack.
@@ -187,7 +198,11 @@ class NNTransform(Transform):
             "width": first_linear.out_features,
             "dropout": dropouts[0].p if dropouts else 0.0,
             "activation": _activation_config(self.stack[1]),
-            "output_scale": float(self.output_scale),
+            "output_scale": (
+                float(self.output_scale)
+                if self.output_scale.ndim == 0
+                else [float(v) for v in self.output_scale]
+            ),
             "phase_space_dim": first_linear.in_features,
         }
 
